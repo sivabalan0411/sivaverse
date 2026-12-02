@@ -1,0 +1,125 @@
+
+.contact-section {
+  background: #080808;
+  color: #f5f3ef;
+  padding: 130px 8% 35px;
+  border-left: 1px solid rgba(220, 165, 75, 0.15);
+  border-right: 1px solid rgba(220, 165, 75, 0.15);
+}
+
+.contact-container {
+  max-width: 1120px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.contact-eyebrow {
+  color: #dca54b;
+  font-size: 11px;
+  letter-spacing: 5px;
+  margin-bottom: 85px;
+}
+
+.contact-heading {
+  font-size: clamp(58px, 9vw, 112px);
+  line-height: 1.02;
+  letter-spacing: -5px;
+  font-weight: 500;
+  margin: 0 auto 35px;
+}
+
+.contact-heading span {
+  color: #dca54b;
+}
+
+.contact-description {
+  max-width: 530px;
+  margin: 0 auto 65px;
+  color: #99948c;
+  font-size: 15px;
+  line-height: 2;
+}
+
+.contact-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 35px;
+  padding: 23px 30px;
+  border: 1px solid #dca54b;
+  color: #dca54b;
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 3px;
+  transition: all 0.3s ease;
+}
+
+.contact-btn:hover {
+  background: #dca54b;
+  color: #080808;
+}
+
+.contact-divider {
+  height: 1px;
+  background: rgba(220, 165, 75, 0.2);
+  margin: 125px 0 30px;
+}
+
+.contact-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  flex-wrap: wrap;
+  color: #77736d;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+.contact-socials {
+  display: flex;
+  gap: 28px;
+  flex-wrap: wrap;
+}
+
+.contact-socials a {
+  color: #aaa49a;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.contact-socials a:hover {
+  color: #dca54b;
+}
+
+@media (max-width: 700px) {
+  .contact-section {
+    padding: 90px 7% 30px;
+  }
+
+  .contact-eyebrow {
+    margin-bottom: 60px;
+  }
+
+  .contact-heading {
+    letter-spacing: -2px;
+  }
+
+  .contact-description {
+    font-size: 14px;
+    margin-bottom: 45px;
+  }
+
+  .contact-divider {
+    margin: 85px 0 30px;
+  }
+
+  .contact-footer {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .contact-socials {
+    justify-content: center;
+  }
+}

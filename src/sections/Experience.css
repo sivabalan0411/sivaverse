@@ -1,0 +1,136 @@
+
+.experience-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  padding: 130px 10%;
+  background: #080808;
+  color: #f4f1ea;
+  overflow: hidden;
+}
+
+.experience-container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.experience-eyebrow {
+  color: #ffb547;
+  font-size: 11px;
+  letter-spacing: 4px;
+  margin-bottom: 30px;
+}
+
+.experience-heading {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(38px, 6vw, 72px);
+  line-height: 1.15;
+  letter-spacing: -3px;
+}
+
+.experience-heading span {
+  color: #ffb547;
+}
+
+.experience-description {
+  max-width: 500px;
+  margin-top: 25px;
+  color: #92928d;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.experience-timeline {
+  margin-top: 75px;
+  border-top: 1px solid rgba(255, 181, 71, 0.2);
+}
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  gap: 25px;
+  padding: 35px 0;
+  border-bottom: 1px solid rgba(255, 181, 71, 0.2);
+  transition: background 0.3s ease;
+}
+
+.timeline-item:hover {
+  background: rgba(255, 181, 71, 0.025);
+}
+
+.timeline-number {
+  color: #ffb547;
+  font-size: 13px;
+  letter-spacing: 2px;
+  padding-top: 5px;
+}
+
+.timeline-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.timeline-category {
+  color: #ffb547;
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+
+.timeline-content h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.timeline-content h4 {
+  color: #aaa69e;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.timeline-period {
+  color: #92928d;
+  font-size: 12px;
+  white-space: nowrap;
+  padding-top: 5px;
+}
+
+.timeline-text {
+  max-width: 650px;
+  margin-top: 20px;
+  color: #85837e;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+@media (max-width: 768px) {
+  .experience-section {
+    padding: 100px 7%;
+  }
+
+  .experience-heading {
+    letter-spacing: -1px;
+  }
+
+  .timeline-item {
+    grid-template-columns: 35px 1fr;
+    gap: 12px;
+    padding: 28px 0;
+  }
+
+  .timeline-top {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .timeline-content h3 {
+    font-size: 19px;
+  }
+
+  .timeline-period {
+    padding-top: 0;
+  }
+}

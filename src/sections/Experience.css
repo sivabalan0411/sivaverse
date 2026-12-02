@@ -1,0 +1,375 @@
+
+.experience-section {
+  position: relative;
+  width: 100%;
+  padding: 110px 6%;
+  background: #080808;
+  color: #f5f1e8;
+  overflow: hidden;
+}
+
+.experience-section::before {
+  content: "";
+  position: absolute;
+  width: 550px;
+  height: 550px;
+  left: -280px;
+  top: 20%;
+  border: 1px solid rgba(197, 164, 94, 0.08);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 35px rgba(197, 164, 94, 0.015),
+    0 0 0 75px rgba(197, 164, 94, 0.015);
+  pointer-events: none;
+}
+
+.experience-container {
+  position: relative;
+  z-index: 1;
+  max-width: 1250px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  column-gap: 90px;
+  row-gap: 65px;
+}
+
+/* INTRODUCTION */
+
+.experience-intro {
+  position: sticky;
+  top: 125px;
+  align-self: start;
+}
+
+.experience-eyebrow {
+  color: #c5a45e;
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: 600;
+  margin-bottom: 30px;
+}
+
+.experience-intro h2 {
+  font-size: clamp(38px, 4.3vw, 58px);
+  line-height: 1.12;
+  font-weight: 700;
+  letter-spacing: -2px;
+  margin: 0 0 30px;
+}
+
+.experience-intro h2 span {
+  color: #e5ad4d;
+}
+
+.experience-description {
+  color: #aaa49a;
+  font-size: 15px;
+  line-height: 1.9;
+  max-width: 440px;
+  margin-bottom: 45px;
+}
+
+/* STATS */
+
+.experience-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid rgba(197, 164, 94, 0.25);
+  padding-top: 25px;
+  gap: 10px;
+}
+
+.experience-stats div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.experience-stats strong {
+  color: #e5ad4d;
+  font-size: 31px;
+  font-weight: 600;
+}
+
+.experience-stats span {
+  color: #888278;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* TIMELINE */
+
+.experience-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.experience-timeline::before {
+  content: "";
+  position: absolute;
+  left: -31px;
+  top: 35px;
+  bottom: 35px;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    #b8862b 10%,
+    #b8862b 90%,
+    transparent
+  );
+  box-shadow: 0 0 12px rgba(197, 164, 94, 0.35);
+}
+
+/* EXPERIENCE CARD */
+
+.experience-card {
+  position: relative;
+  padding: 30px;
+  background: linear-gradient(
+    135deg,
+    rgba(24, 22, 18, 0.96),
+    rgba(12, 12, 12, 0.98)
+  );
+  border: 1px solid rgba(197, 164, 94, 0.28);
+  border-radius: 17px;
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.experience-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(229, 173, 77, 0.8);
+  box-shadow: 0 12px 40px rgba(197, 164, 94, 0.08);
+}
+
+.timeline-marker {
+  position: absolute;
+  left: -62px;
+  top: 27px;
+  width: 43px;
+  height: 43px;
+  border: 1px solid #c5a45e;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #e5ad4d;
+  background: #0b0b0b;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 0 15px rgba(197, 164, 94, 0.13);
+}
+
+.experience-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 17px;
+}
+
+.experience-category {
+  color: #d9a441;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.experience-duration {
+  color: #c5bba8;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.experience-card h3 {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0 0 5px;
+}
+
+.experience-role {
+  color: #c5a45e;
+  font-size: 13px;
+  margin-bottom: 19px;
+}
+
+.experience-card-description {
+  color: #aaa49a;
+  font-size: 13px;
+  line-height: 1.85;
+  margin-bottom: 20px;
+}
+
+/* TAGS */
+
+.experience-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.experience-tags span {
+  color: #e3b85c;
+  border: 1px solid rgba(197, 164, 94, 0.4);
+  background: rgba(197, 164, 94, 0.06);
+  border-radius: 30px;
+  padding: 7px 12px;
+  font-size: 10px;
+  transition: all 0.3s ease;
+}
+
+.experience-tags span:hover {
+  background: rgba(197, 164, 94, 0.15);
+  border-color: #d9a441;
+}
+
+/* CERTIFICATE LINK */
+
+.certificate-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #e5ad4d;
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 1px;
+  font-weight: 600;
+  margin-top: 22px;
+  transition: gap 0.3s ease;
+}
+
+.certificate-link:hover {
+  gap: 14px;
+}
+
+/* CERTIFICATE NOTE */
+
+.certificate-note {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 25px 30px;
+  border: 1px solid rgba(197, 164, 94, 0.35);
+  border-radius: 15px;
+  background: linear-gradient(
+    110deg,
+    rgba(197, 164, 94, 0.09),
+    rgba(20, 18, 14, 0.5)
+  );
+}
+
+.certificate-note-icon {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid #b8862b;
+  border-radius: 12px;
+  color: #e5ad4d;
+  font-size: 24px;
+}
+
+.certificate-note h3 {
+  font-size: 17px;
+  margin: 0 0 6px;
+}
+
+.certificate-note p {
+  color: #969087;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.certificate-note-label {
+  margin-left: auto;
+  color: #c5a45e;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-align: right;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+  .experience-container {
+    grid-template-columns: 1fr;
+    gap: 55px;
+  }
+
+  .experience-intro {
+    position: relative;
+    top: auto;
+  }
+
+  .experience-description {
+    max-width: 650px;
+  }
+
+  .experience-timeline {
+    margin-left: 40px;
+  }
+
+  .certificate-note {
+    grid-column: 1;
+  }
+}
+
+@media (max-width: 600px) {
+  .experience-section {
+    padding: 80px 6%;
+  }
+
+  .experience-intro h2 {
+    font-size: 39px;
+  }
+
+  .experience-card {
+    padding: 23px 19px;
+  }
+
+  .experience-card h3 {
+    font-size: 19px;
+  }
+
+  .experience-card-description {
+    font-size: 12px;
+  }
+
+  .timeline-marker {
+    left: -57px;
+  }
+
+  .experience-timeline::before {
+    left: -27px;
+  }
+
+  .experience-stats strong {
+    font-size: 25px;
+  }
+
+  .experience-stats span {
+    font-size: 10px;
+  }
+
+  .certificate-note {
+    flex-wrap: wrap;
+    padding: 20px;
+  }
+
+  .certificate-note-label {
+    width: 100%;
+    margin-left: 68px;
+    text-align: left;
+  }
+}

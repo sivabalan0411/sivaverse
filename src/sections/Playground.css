@@ -1,0 +1,687 @@
+
+.playground-section {
+  position: relative;
+  padding: 110px 0 100px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 80% 35%, rgba(255, 174, 55, 0.07), transparent 30%),
+    #080808;
+  color: #f4f0e8;
+}
+
+.playground-container {
+  width: min(1200px, 88%);
+  margin: 0 auto;
+}
+
+.playground-eyebrow {
+  margin: 0 0 28px;
+  color: #d99535;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.playground-heading-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 40px;
+  margin-bottom: 55px;
+}
+
+.playground-heading-row h2 {
+  max-width: 650px;
+  margin: 0;
+  font-size: clamp(48px, 7vw, 86px);
+  line-height: 0.98;
+  letter-spacing: -4px;
+}
+
+.playground-heading-row h2 span {
+  color: #ffad3d;
+}
+
+.playground-heading-row > p {
+  max-width: 320px;
+  margin: 0 0 8px;
+  padding-left: 22px;
+  border-left: 1px solid rgba(255, 174, 55, 0.5);
+  color: #aaa39a;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+/* NEURAL LAB */
+
+.neural-lab {
+  position: relative;
+  padding: 24px 30px 18px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 174, 55, 0.3);
+  background:
+    linear-gradient(130deg, rgba(255, 174, 55, 0.045), transparent 55%),
+    #0d0c0a;
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.25);
+  transition: border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.neural-lab:hover {
+  border-color: rgba(255, 174, 55, 0.5);
+  box-shadow: 0 20px 80px rgba(255, 174, 55, 0.055);
+}
+
+.lab-topline,
+.lab-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  color: #a78c65;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.7px;
+}
+
+.system-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #a8d99a;
+}
+
+.system-status i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #79d66b;
+  box-shadow: 0 0 12px #79d66b;
+  animation: statusBlink 1.8s ease-in-out infinite;
+}
+
+.lab-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 35px;
+  min-height: 390px;
+}
+
+/* NEURAL CORE */
+
+.neural-visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 350px;
+  overflow: hidden;
+  background-image:
+    linear-gradient(rgba(255, 174, 55, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 174, 55, 0.045) 1px, transparent 1px);
+  background-size: 28px 28px;
+  perspective: 900px;
+}
+
+.neural-grid-glow {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 174, 55, 0.12),
+    transparent 70%
+  );
+  filter: blur(18px);
+  animation: gridGlow 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.neural-core {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 245px;
+  height: 245px;
+  border-radius: 50%;
+  transition: filter 0.5s ease;
+  will-change: transform;
+}
+
+.core-ring {
+  position: absolute;
+  border: 1px solid rgba(255, 174, 55, 0.5);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.ring-one {
+  inset: 0;
+  border-width: 1px;
+  animation: coreRotate 18s linear infinite;
+}
+
+.ring-two {
+  inset: 23px;
+  border-style: dashed;
+  animation: coreRotate 14s linear infinite reverse;
+}
+
+.ring-three {
+  inset: 48px;
+  border-color: rgba(255, 174, 55, 0.8);
+  box-shadow: 0 0 25px rgba(255, 174, 55, 0.12);
+  animation: corePulse 3s ease-in-out infinite;
+}
+
+.ring-four {
+  inset: 10px;
+  border-color: rgba(255, 174, 55, 0.18);
+  border-style: dotted;
+  animation: coreRotate 24s linear infinite;
+}
+
+.core-center {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 90px;
+  height: 90px;
+  border: 1px solid #ffad3d;
+  border-radius: 50%;
+  background: radial-gradient(circle, #6b421a, #17100a 75%);
+  box-shadow:
+    0 0 25px rgba(255, 174, 55, 0.3),
+    inset 0 0 20px rgba(255, 174, 55, 0.2);
+  animation: centerGlow 3s ease-in-out infinite;
+}
+
+.core-center span {
+  color: #ffe0a9;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-shadow: 0 0 15px rgba(255, 174, 55, 0.7);
+}
+
+.core-particle {
+  position: absolute;
+  z-index: 3;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ffbd58;
+  box-shadow: 0 0 15px #ffad3d;
+}
+
+.particle-one {
+  top: 22px;
+  left: 75px;
+  animation: particleFloat 3s ease-in-out infinite;
+}
+
+.particle-two {
+  right: 10px;
+  top: 130px;
+  animation: particleFloat 4s ease-in-out infinite 0.5s;
+}
+
+.particle-three {
+  bottom: 30px;
+  left: 65px;
+  animation: particleFloat 3.5s ease-in-out infinite 1s;
+}
+
+.particle-four {
+  top: 65px;
+  right: 35px;
+  width: 6px;
+  height: 6px;
+  animation: particleFloat 4.5s ease-in-out infinite 0.8s;
+}
+
+/* LOGISTICS MODE */
+
+.core-logistics .core-ring {
+  border-color: rgba(103, 193, 185, 0.65);
+}
+
+.core-logistics .core-center {
+  border-color: #67c1b9;
+  box-shadow:
+    0 0 30px rgba(103, 193, 185, 0.25),
+    inset 0 0 20px rgba(103, 193, 185, 0.15);
+  background: radial-gradient(circle, #16433e, #0d1716 75%);
+}
+
+.core-logistics .core-center span {
+  color: #b8fff6;
+  text-shadow: 0 0 15px rgba(103, 193, 185, 0.7);
+}
+
+.core-logistics .core-particle {
+  background: #67c1b9;
+  box-shadow: 0 0 15px #67c1b9;
+}
+
+/* DIGITAL MODE */
+
+.core-digital .core-ring {
+  border-color: rgba(128, 155, 255, 0.7);
+}
+
+.core-digital .core-center {
+  border-color: #809bff;
+  box-shadow:
+    0 0 30px rgba(128, 155, 255, 0.25),
+    inset 0 0 20px rgba(128, 155, 255, 0.15);
+  background: radial-gradient(circle, #283b78, #101426 75%);
+}
+
+.core-digital .core-center span {
+  color: #d7e1ff;
+  text-shadow: 0 0 15px rgba(128, 155, 255, 0.7);
+}
+
+.core-digital .core-particle {
+  background: #809bff;
+  box-shadow: 0 0 15px #809bff;
+}
+
+.core-caption {
+  position: absolute;
+  bottom: 12px;
+  color: #b18a53;
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+
+/* NEURAL ANIMATIONS */
+
+@keyframes coreRotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes corePulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes centerGlow {
+  0%, 100% {
+    box-shadow:
+      0 0 20px rgba(255, 174, 55, 0.2),
+      inset 0 0 15px rgba(255, 174, 55, 0.15);
+  }
+
+  50% {
+    box-shadow:
+      0 0 38px rgba(255, 174, 55, 0.45),
+      inset 0 0 25px rgba(255, 174, 55, 0.25);
+  }
+}
+
+@keyframes particleFloat {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+
+  50% {
+    transform: translateY(-10px) scale(1.25);
+  }
+}
+
+@keyframes gridGlow {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(0.9);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes statusBlink {
+  0%, 100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* LAB INFORMATION */
+
+.lab-information {
+  padding: 25px 15px;
+}
+
+.mode-label {
+  display: inline-block;
+  margin-bottom: 22px;
+  color: #ffad3d;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.lab-information h3 {
+  margin: 0 0 15px;
+  color: #f4f0e8;
+  font-size: clamp(27px, 3vw, 39px);
+  line-height: 1.15;
+  letter-spacing: -1px;
+}
+
+.lab-information p {
+  min-height: 75px;
+  margin: 0;
+  color: #aaa39a;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+/* MODE SELECTOR */
+
+.mode-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 30px;
+}
+
+.mode-selector button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 13px;
+  border: 1px solid rgba(255, 174, 55, 0.25);
+  background: transparent;
+  color: #aaa39a;
+  font-family: inherit;
+  font-size: 10px;
+  cursor: pointer;
+  transition:
+    border-color 0.3s ease,
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.mode-selector button span {
+  color: #b18a53;
+  font-size: 9px;
+}
+
+.mode-selector button:hover {
+  transform: translateY(-3px);
+  border-color: #ffad3d;
+  color: #ffbd58;
+}
+
+.mode-selector button.active {
+  border-color: #ffad3d;
+  background: rgba(255, 174, 55, 0.1);
+  color: #ffbd58;
+  box-shadow: 0 0 15px rgba(255, 174, 55, 0.08);
+}
+
+/* LAB FOOTER */
+
+.lab-footer {
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 174, 55, 0.15);
+  color: #82725b;
+  font-size: 8px;
+}
+
+/* EXPERIMENT CARDS */
+
+.experiments-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 55px 0 22px;
+  color: #ffad3d;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.experiments-heading span {
+  font-size: 22px;
+}
+
+.experiments-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.experiment-card {
+  position: relative;
+  display: flex;
+  min-height: 230px;
+  flex-direction: column;
+  padding: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 174, 55, 0.22);
+  background: linear-gradient(145deg, rgba(255, 174, 55, 0.035), transparent);
+  transition:
+    border-color 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.experiment-card::before {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 1px;
+  content: '';
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ffad3d,
+    transparent
+  );
+  transition: left 0.6s ease;
+}
+
+.experiment-card:hover::before {
+  left: 100%;
+}
+
+.experiment-card:hover {
+  border-color: rgba(255, 174, 55, 0.7);
+  background: linear-gradient(145deg, rgba(255, 174, 55, 0.075), transparent);
+  box-shadow: 0 15px 35px rgba(255, 174, 55, 0.06);
+}
+
+.experiment-top,
+.experiment-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.experiment-top > span:first-child {
+  color: #b18a53;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+}
+
+.experiment-symbol {
+  color: #ffad3d;
+  font-size: 25px;
+  display: inline-block;
+}
+
+.experiment-card h3 {
+  margin: 28px 0 10px;
+  color: #f4f0e8;
+  font-size: 19px;
+}
+
+.experiment-card p {
+  margin: 0 0 25px;
+  color: #99938b;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.experiment-bottom {
+  margin-top: auto;
+  padding-top: 15px;
+  border-top: 1px solid rgba(255, 174, 55, 0.15);
+  color: #b18a53;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.experiment-bottom span:last-child {
+  color: #ffad3d;
+  font-size: 16px;
+  transition: transform 0.3s ease;
+}
+
+.experiment-card:hover .experiment-bottom span:last-child {
+  transform: translate(3px, -3px);
+}
+
+.playground-note {
+  margin: 45px 0 0;
+  color: #a78c65;
+  font-size: 9px;
+  text-align: center;
+  letter-spacing: 3px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+  .lab-content {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 20px 0;
+  }
+
+  .neural-visual {
+    min-height: 300px;
+  }
+
+  .lab-information {
+    padding: 10px 5px 25px;
+  }
+
+  .experiments-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .playground-section {
+    padding: 80px 0 65px;
+  }
+
+  .playground-container {
+    width: 90%;
+  }
+
+  .playground-heading-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+    margin-bottom: 35px;
+  }
+
+  .playground-heading-row h2 {
+    font-size: 49px;
+    letter-spacing: -2.5px;
+  }
+
+  .playground-heading-row > p {
+    max-width: 100%;
+  }
+
+  .neural-lab {
+    padding: 17px 14px;
+  }
+
+  .lab-topline {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .neural-core {
+    width: 210px;
+    height: 210px;
+  }
+
+  .core-center {
+    width: 75px;
+    height: 75px;
+  }
+
+  .lab-information h3 {
+    font-size: 29px;
+  }
+
+  .mode-selector {
+    gap: 7px;
+  }
+
+  .mode-selector button {
+    padding: 10px;
+    font-size: 9px;
+  }
+
+  .lab-footer {
+    font-size: 6px;
+    letter-spacing: 0.7px;
+  }
+
+  .experiments-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .experiment-card {
+    min-height: 200px;
+  }
+
+  .playground-note {
+    font-size: 7px;
+    letter-spacing: 1.5px;
+  }
+}
+
+/* ACCESSIBILITY: REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .neural-core,
+  .core-ring,
+  .core-center,
+  .core-particle,
+  .neural-grid-glow,
+  .system-status i {
+    animation: none !important;
+    transition: none !important;
+  }
+}

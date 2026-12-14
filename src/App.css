@@ -230,7 +230,7 @@ button {
   width: max-content;
   max-width: 96%;
 
-  font-size: clamp(48px,8.2vw,108px);
+  font-size: clamp(344px,9.5vw,125px);
   line-height: .94;
   letter-spacing: .055em;
   font-weight: 800;
@@ -1430,7 +1430,7 @@ button {
   }
 
   .hero-content .eyebrow {
-    top: calc(50% - 112px);
+    top: calc(50% - 165px);
     max-width: 92%;
     font-size: 8px;
     letter-spacing: 1.4px;
@@ -1477,67 +1477,63 @@ button {
     font-size: 9px;
   }
 }
-/* Move eyebrow slightly upward */
-.hero-content .eyebrow {
-  top: calc(50% - 100px) !important;
-}
-/* Move professional titles slightly upward */
-.hero-content .hero-titles {
-  top: calc(50% + 30px) !important;
-}
-/* Move SIVABALAN name slightly upward */
-.hero-content h1 {
-  top: calc(50% - 30px) !important;
-}
-/* Force move description upward */
-.hero-outside-content .hero-description {
-  margin-top: -40px !important;
-  position: relative !important;
-  top: -20px !important;
-  transform: translateY(-40px) !important;
-}
-.hero-outside-content .explore-btn {
-  transform: translateY(33px) !important;
-}
-.scroll-indicator {
-  transform: translateY(15px) !important;
-}
-.scroll-indicator {
-  left: 50% !important;
-  right: auto !important;
-  transform: translate(-50%, 15px) !important;
-  text-align: center;
-}
-.hero-outside-content .explore-btn {
-  align-self: center !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-}
 /* =====================================
-   MOBILE HERO — TEXT OVERLAP FIX
-   Desktop view will NOT be affected
+   SIVAVERSE — FINAL HERO SPACING
+   Desktop + mobile overrides
 ===================================== */
 
+/* Eyebrow: sits clearly above the name */
+.hero-content .eyebrow {
+  top: calc(50% - 120px) !important;
+}
+
+/* Main name: slightly above the Neural Core centre */
+.hero-content h1 {
+  top: calc(50% - 35px) !important;
+}
+
+/* Professional titles: comfortable separation below the name */
+.hero-content .hero-titles {
+  top: calc(50% + 40px) !important;
+  gap: 14px !important;
+}
+
+.hero-content .hero-titles h2 {
+  margin: 0 !important;
+  line-height: 1.5 !important;
+}
+
+/* Keep the call-to-action below the text composition */
+.hero-outside-content {
+  top: calc(50% + 220px);
+}
+
+/* Mobile spacing */
 @media screen and (max-width: 768px) {
+  .hero-content .eyebrow {
+    top: calc(50% - 140px) !important;
+    font-size: 8px;
+    letter-spacing: 1.4px;
+    gap: 7px;
+  }
+
+  .hero-content h1 {
+    top: calc(50% - 32px) !important;
+  }
 
   .hero-content .hero-titles {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px !important;
+    top: calc(50% + 68px) !important;
+    gap: 11px !important;
   }
 
   .hero-content .hero-titles h2 {
-    position: relative;
-    display: block;
-    width: 100%;
+    white-space: normal;
+    font-size: 12px;
     line-height: 1.5 !important;
-    margin: 0 !important;
-    text-align: center;
   }
 
   .hero-outside-content {
-    top: calc(50% + 200px) !important;
+    top: calc(50% + 190px) !important;
     left: 50% !important;
     width: 92% !important;
     transform: translateX(-50%) !important;
@@ -1548,18 +1544,17 @@ button {
 
   .hero-outside-content .hero-description {
     position: static !important;
-    top: auto !important;
-    margin: 0 auto 20px !important;
+    margin: 0 auto 18px !important;
     transform: none !important;
-    width: 100%;
     max-width: 340px;
-    text-align: center;
     font-size: 11px;
     line-height: 1.8;
+    text-align: center;
   }
 
   .hero-outside-content .explore-btn {
-    position: relative;
+    position: relative !important;
+    top: 0 !important;
     transform: none !important;
     margin: 0 auto !important;
   }
@@ -1567,22 +1562,384 @@ button {
 
 @media screen and (max-width: 380px) {
   .hero-outside-content {
-    top: calc(50% + 185px) !important;
+    top: calc(50% + 180px) !important;
   }
 
   .hero-outside-content .hero-description {
     font-size: 10px;
   }
-}/* Mobile: Move hero description slightly upward */
-@media screen and (max-width: 768px) {
-  .hero-outside-content .hero-description {
-    margin-top: -80px !important;
+}
+.hero .hero-content h1 {
+  left: calc(50% + 5px) !important;
+}
+/* FINAL EXPLORE BUTTON POSITION */
+.hero .hero-outside-content .explore-btn {
+  transform: translateY(40px) !important;
+  position: relative !important;
+  top: 0 !important;
+}
+/* REMOVE EXPLORE MY WORK BUTTON */
+.hero .hero-outside-content .explore-btn {
+  display: none !important;
+}
+/* BLACK TEXT OUTLINE */
+
+.hero-content h1,
+.hero-content h2,
+.hero-content .eyebrow {
+  -webkit-text-stroke: 1px #000000;
+  paint-order: stroke fill;
+}
+/* HERO FONT WEIGHT CONTROL */
+
+/* SIVABALAN - Keep original bold style */
+.hero-content h1 {
+  font-weight: 800 !important;
+}
+
+/* Other hero text - Bold */
+.hero-content .eyebrow,
+.hero-content .hero-titles h2 {
+  font-weight: 700 !important;
+}
+/* HERO — ALL TEXT UPPERCASE */
+
+.hero-content .eyebrow,
+.hero-content h1,
+.hero-content h2,
+.hero-outside-content {
+  text-transform: uppercase !important;
+}
+/* REMOVE GITHUB FROM HERO SIDE LINKS */
+
+.hero .social-links a[href*="github"] {
+  display: none !important;
+}
+
+/* =========================================
+   SIVAVERSE — FINAL HERO DESIGN ENHANCEMENT
+========================================= */
+
+/* 1. NEURAL CORE — BETTER GLOW */
+.hero .neural-core-background {
+  opacity: 0.9 !important;
+  filter: brightness(1.12) saturate(1.35) !important;
+}
+
+/* 2. EYEBROW — PREMIUM TYPOGRAPHY */
+.hero-content .eyebrow {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 3.5px !important;
+  color: #e6b96f !important;
+  text-shadow: 0 0 12px rgba(255,181,71,0.2);
+}
+
+/* 3. SIVABALAN — NAME TYPOGRAPHY */
+.hero-content h1 {
+  left: 50% !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.065em !important;
+  line-height: 1 !important;
+  text-shadow:
+    0 5px 25px rgba(0,0,0,0.8),
+    0 0 35px rgba(255,181,71,0.08) !important;
+  -webkit-text-stroke: 1px #000 !important;
+}
+
+/* 4. PROFESSIONAL TITLES */
+.hero-content .hero-titles {
+  gap: 15px !important;
+}
+
+.hero-content .hero-titles h2 {
+  font-size: clamp(14px, 1.6vw, 20px) !important;
+  font-weight: 700 !important;
+  letter-spacing: 1.1px !important;
+  line-height: 1.5 !important;
+  text-shadow: 0 3px 12px rgba(0,0,0,0.85);
+}
+
+/* 5. SOCIAL ICONS */
+.hero .social-links {
+  left: 4.2vw !important;
+  gap: 24px !important;
+  color: #e2b875 !important;
+}
+
+.hero .social-links a {
+  transition: color .3s ease, transform .3s ease,
+              filter .3s ease !important;
+}
+
+.hero .social-links a:hover {
+  color: #fff !important;
+  transform: translateX(5px) scale(1.12) !important;
+  filter: drop-shadow(0 0 8px #ffb547);
+}
+
+/* 6. REMOVE SCROLL TO EXPLORE */
+.hero .scroll-indicator {
+  display: none !important;
+}
+
+/* 7. BOTTOM VERSION TEXT */
+.hero .hero-version {
+  color: #a69a85 !important;
+  font-size: 9px !important;
+  letter-spacing: 2px !important;
+  opacity: 0.8;
+}
+
+/* 8. RESPONSIVE — TABLET */
+@media (max-width: 900px) and (min-width: 769px) {
+  .hero-content h1 {
+    font-size: clamp(55px, 9vw, 90px) !important;
+  }
+
+  .hero-content .eyebrow {
+    font-size: 9px !important;
+    letter-spacing: 2px !important;
   }
 }
-/* Mobile only - Move Explore button down */
+
+/* 9. RESPONSIVE — MOBILE */
+@media (max-width: 768px) {
+  .hero .neural-core-background {
+    opacity: 0.82 !important;
+  }
+
+  .hero-content .eyebrow {
+    font-size: 8px !important;
+    letter-spacing: 1.5px !important;
+    white-space: normal !important;
+    width: 95% !important;
+  }
+
+  .hero-content h1 {
+    left: 50% !important;
+    font-size: clamp(38px, 10.5vw, 65px) !important;
+    letter-spacing: 0.025em !important;
+    white-space: nowrap !important;
+  }
+
+  .hero-content .hero-titles {
+    gap: 12px !important;
+    width: 96% !important;
+  }
+
+  .hero-content .hero-titles h2 {
+    font-size: clamp(10px, 3.2vw, 13px) !important;
+    letter-spacing: 0.5px !important;
+    white-space: normal !important;
+  }
+
+  .hero .social-links {
+    left: 50% !important;
+    bottom: 75px !important;
+    top: auto !important;
+    transform: translateX(-50%) !important;
+    gap: 25px !important;
+  }
+
+  .hero .hero-version {
+    right: 14px !important;
+    bottom: 25px !important;
+    font-size: 7px !important;
+  }
+}
+
+/* 10. SMALL MOBILE SCREENS */
+@media (max-width: 380px) {
+  .hero-content h1 {
+    font-size: 36px !important;
+  }
+
+  .hero-content .eyebrow {
+    font-size: 7px !important;
+  }
+
+  .hero-content .hero-titles h2 {
+    font-size: 10px !important;
+  }
+}
+/* =================================
+   SIVAVERSE MOBILE HERO REFINEMENT
+================================= */
+
 @media screen and (max-width: 768px) {
-  .hero-outside-content .explore-btn {
-    position: relative !important;
-    top: 60px !important;
+
+  /* Neural Core */
+  .hero .neural-core-background {
+    opacity: 0.72 !important;
+  }
+
+  /* Eyebrow */
+  .hero-content .eyebrow {
+    top: calc(50% - 145px) !important;
+    font-size: 7.5px !important;
+    letter-spacing: 1.3px !important;
+  }
+
+  /* Name */
+  .hero-content h1 {
+    top: calc(50% - 15px) !important;
+    font-size: clamp(38px, 10vw, 58px) !important;
+  }
+
+  /* Professional titles */
+  .hero-content .hero-titles {
+    top: calc(50% + 65px) !important;
+    gap: 14px !important;
+  }
+
+  .hero-content .hero-titles h2 {
+    font-size: 11px !important;
+    line-height: 1.5 !important;
+  }
+
+  /* Social icons */
+  .hero .social-links {
+    bottom: 55px !important;
+    gap: 30px !important;
+  }
+
+  /* Copyright */
+  .hero .hero-version {
+    bottom: 18px !important;
+    font-size: 7px !important;
+  }
+
+}
+/* MOBILE HERO — FINAL SPACING ADJUSTMENT */
+
+@media screen and (max-width: 768px) {
+
+  /* Eyebrow position */
+  .hero .hero-content .eyebrow {
+    top: calc(50% - 125px) !important;
+  }
+
+  /* SIVABALAN name size */
+  .hero .hero-content h1 {
+    font-size: 14vw !important;
+    top: calc(50% - 15px) !important;
+    white-space: nowrap !important;
+    letter-spacing: 0.015em !important;
+  }
+
+  /* Reduce gap between professional titles */
+  .hero .hero-content .hero-titles {
+    top: calc(50% + 48px) !important;
+    gap: 7px !important;
+  }
+
+  .hero .hero-content .hero-titles h2 {
+    line-height: 1.3 !important;
+    margin: 0 !important;
+  }
+}
+/* MOBILE — MOVE EYEBROW DOWN ONLY */
+
+@media screen and (max-width: 768px) {
+  .hero .hero-content .eyebrow {
+    top: calc(50% - 75px) !important;
+  }
+}
+/* HOME PAGE — SHOW GITHUB ICON */
+.hero .social-links a[href*="github"] {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+/* MOBILE — CENTER VIEW RESUME ONLY */
+@media screen and (max-width: 768px) {
+  .resume-cta a,
+  .resume-section a,
+  .contact-resume a {
+    display: block !important;
+    width: fit-content !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    text-align: center !important;
+  }
+}
+
+/* SIVAVERSE — PREMIUM SMOOTH SCROLL */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Smooth section transitions */
+section {
+  scroll-margin-top: 75px;
+}
+
+/* Smooth hover interactions */
+a,
+button {
+  transition:
+    transform 0.35s ease,
+    color 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+/* Mobile optimization */
+@media (max-width: 768px) {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 65px;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* SIVAVERSE — LENIS SMOOTH SCROLL */
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+html.lenis {
+  scroll-behavior: auto !important;
+}
+
+html.lenis body {
+  overflow-x: hidden;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@media (max-width: 768px) {
+  html.lenis,
+  html.lenis body {
+    overscroll-behavior-y: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.lenis {
+    scroll-behavior: auto !important;
   }
 }

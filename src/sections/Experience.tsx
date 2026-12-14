@@ -1,5 +1,5 @@
 
-import { motion } from 'framer-motion'
+import { motion, type Variants } from 'framer-motion'
 import './Experience.css'
 
 const internships = [
@@ -10,8 +10,8 @@ const internships = [
     duration: '2 Weeks',
     role: 'Internship Trainee',
     description:
-      "During my internship at Eaton Power Quality Pvt. Ltd., I had the opportunity to observe the company's industrial working environment and understand how its engineering operations are carried out. I gained exposure to power quality-related systems, industrial equipment, and their importance in maintaining reliable operations. This experience helped me connect my academic engineering knowledge with real-world industrial practices.",
-    tags: ['Industrial Exposure', 'Power Systems', 'Workplace Practices'],
+      "During my internship at Eaton Power Quality Pvt. Ltd., I had the opportunity to assist the design team with basic design activities for electrical and industrial products. I gained exposure to product design concepts and examined assembled products to understand component arrangement, fitment and overall product construction. This experience helped me connect mechanical engineering fundamentals with practical product design, manufacturing operations and quality requirements.",
+    tags: ['Product Design', 'Design Support', 'Manufacturing and Assembly'],
     certificateLink:
       'https://drive.google.com/file/d/1M08_esg7qNE1-QCdNnXfvyIXvynj25EV/view?usp=drive_link',
   },
@@ -34,12 +34,86 @@ const internships = [
     duration: '2 Weeks',
     role: 'Internship Trainee',
     description:
-      'During my internship at Rane Madras Limited, I got an opportunity to observe the automotive manufacturing environment and understand how different stages of production are organised. I gained awareness of manufacturing workflows, quality standards, and the importance of precision in automotive component production. This experience gave me a better perspective on the practical application of mechanical engineering concepts.',
-    tags: ['Manufacturing Process', 'Quality Awareness', 'Production Workflow'],
+      'During my internship at Rane Madras Pvt. Ltd., I had the opportunity to support design-related activities involving automotive steering and suspension components. I gained exposure to component design concepts and analysed manufacturing processes from a design and manufacturability perspective. This experience helped me understand how component functionality influences design features and production methods in the automotive industry.',
+    tags: ['Automotive Design', 'Steering and Suspension', 'Design Support'],
     certificateLink:
       'https://drive.google.com/file/d/16ddnXIlZ4iHPFhAeDwtRAX2dWZGcfhOB/view?usp=drive_link',
   },
 ]
+
+// INTRO REVEAL
+const introReveal: Variants = {
+  hidden: {
+    opacity: 0,
+    y: 45,
+    filter: 'blur(10px)',
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    filter: 'blur(0px)',
+    transition: {
+      duration: 0.9,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+}
+
+// STATISTICS STAGGER
+const statsContainer: Variants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.15,
+      delayChildren: 0.2,
+    },
+  },
+}
+
+const statsReveal: Variants = {
+  hidden: {
+    opacity: 0,
+    y: 20,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.65,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+}
+
+// INTERNSHIP CARD STAGGER
+const timelineContainer: Variants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.22,
+      delayChildren: 0.1,
+    },
+  },
+}
+
+const cardReveal: Variants = {
+  hidden: {
+    opacity: 0,
+    y: 55,
+    scale: 0.97,
+    filter: 'blur(8px)',
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    filter: 'blur(0px)',
+    transition: {
+      duration: 0.85,
+      ease: [0.22, 1, 0.36, 1],
+    },
+  },
+}
 
 function Experience() {
   return (
@@ -49,15 +123,14 @@ function Experience() {
         {/* INTRODUCTION */}
         <motion.div
           className="experience-intro"
-          initial={{ opacity: 0, y: 35 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          variants={introReveal}
+          initial="hidden"
+          whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
-          transition={{
-            duration: 0.7,
-            ease: 'easeOut',
-          }}
         >
-          <p className="experience-eyebrow">02 / EXPERIENCE</p>
+          <p className="experience-eyebrow">
+            02 / EXPERIENCE
+          </p>
 
           <h2>
             Learning through
@@ -73,36 +146,44 @@ function Experience() {
             different organisations operate.
           </p>
 
-          <div className="experience-stats">
-            <div>
+          {/* STATISTICS */}
+          <motion.div
+            className="experience-stats"
+            variants={statsContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.3 }}
+          >
+            <motion.div variants={statsReveal}>
               <strong>03</strong>
               <span>Internships</span>
-            </div>
-            <div>
+            </motion.div>
+
+            <motion.div variants={statsReveal}>
               <strong>03</strong>
               <span>Industry Sectors</span>
-            </div>
-            <div>
+            </motion.div>
+
+            <motion.div variants={statsReveal}>
               <strong>06</strong>
               <span>Weeks Exposure</span>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
         </motion.div>
 
         {/* INTERNSHIP TIMELINE */}
-        <div className="experience-timeline">
-          {internships.map((item, index) => (
+        <motion.div
+          className="experience-timeline"
+          variants={timelineContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.12 }}
+        >
+          {internships.map((item) => (
             <motion.article
               className="experience-card"
               key={item.number}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{
-                duration: 0.65,
-                delay: index * 0.16,
-                ease: 'easeOut',
-              }}
+              variants={cardReveal}
             >
               <div className="timeline-marker">
                 {item.number}
@@ -122,7 +203,9 @@ function Experience() {
 
                 <h3>{item.company}</h3>
 
-                <p className="experience-role">{item.role}</p>
+                <p className="experience-role">
+                  {item.role}
+                </p>
 
                 <p className="experience-card-description">
                   {item.description}
@@ -148,7 +231,7 @@ function Experience() {
               </div>
             </motion.article>
           ))}
-        </div>
+        </motion.div>
 
       </div>
     </section>

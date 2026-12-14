@@ -1,21 +1,52 @@
 
-import { motion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import "./Project.css";
 
-const revealUp = {
-  hidden: { opacity: 0, y: 30 },
+// PREMIUM SCROLL REVEAL
+const revealUp: Variants = {
+  hidden: {
+    opacity: 0,
+    y: 45,
+    filter: "blur(8px)",
+  },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.65, ease: "easeOut" as const },
+    filter: "blur(0px)",
+    transition: {
+      duration: 0.8,
+      ease: [0.22, 1, 0.36, 1],
+    },
   },
 };
 
-const staggerContainer = {
+// STAGGER ANIMATION
+const staggerContainer: Variants = {
   hidden: {},
   visible: {
     transition: {
       staggerChildren: 0.14,
+      delayChildren: 0.1,
+    },
+  },
+};
+
+// FEATURED PROJECT ANIMATION
+const featuredReveal: Variants = {
+  hidden: {
+    opacity: 0,
+    y: 55,
+    scale: 0.98,
+    filter: "blur(8px)",
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    filter: "blur(0px)",
+    transition: {
+      duration: 1,
+      ease: [0.22, 1, 0.36, 1],
     },
   },
 };
@@ -235,21 +266,22 @@ function Projects() {
 
         {/* PROJECT INTRODUCTION */}
         <motion.div
-  className="gallery-section"
-  initial="visible"
-  animate="visible"
-  variants={staggerContainer}
->
-          <div className="projects-heading">
+          className="gallery-section"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          variants={staggerContainer}
+        >
+          <motion.div className="projects-heading" variants={revealUp}>
             <span className="section-eyebrow">03 / SELECTED PROJECTS</span>
             <h2>
               Ideas into <span className="project-heading-highlight">engineering reality.</span>
             </h2>
-          </div>
+          </motion.div>
 
-          <p className="projects-intro-text">
+          <motion.p className="projects-intro-text" variants={revealUp}>
             Engineering concepts transformed into practical solutions through design, fabrication and testing.
-          </p>
+          </motion.p>
 
           <div className="projects-visual-decoration">
             <div className="decoration-grid" />
@@ -261,11 +293,14 @@ function Projects() {
         {/* FEATURED PROJECT */}
         <motion.div
           className="featured-project"
-          variants={revealUp}
+          variants={featuredReveal}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
+          whileHover={{
+            y: -5,
+            transition: { duration: 0.35, ease: "easeOut" },
+          }}
         >
           <div className="featured-image">
             <ElectricScooterVisual />
@@ -285,7 +320,7 @@ function Projects() {
             </div>
 
             <h3>
-              Conversion of a Conventional Scooter into a{" "}
+              Conversion of a Conventional Scooter into{" "}
               <span>Hybrid Electric Scooter</span>
             </h3>
 

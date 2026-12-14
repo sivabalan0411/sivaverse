@@ -16,23 +16,23 @@ const experiments = [
     title: 'Mechanical Thinking',
     category: 'ENGINEERING',
     description:
-      'Exploring mechanical systems, design concepts and engineering solutions.',
+      'Exploring mechanical systems, engineering principles and practical design solutions.',
     symbol: '⚙',
   },
   {
     number: '02',
-    title: 'Supply Chain Mind',
-    category: 'LOGISTICS',
+    title: 'CAD Design Exploration',
+    category: 'CAD DESIGN',
     description:
-      'Understanding how products, information and materials move across a supply chain.',
-    symbol: '↗',
+      'Exploring 3D modelling, component design, assemblies and engineering drawings.',
+    symbol: '◇',
   },
   {
     number: '03',
-    title: 'Digital Exploration',
-    category: 'TECHNOLOGY',
+    title: 'Engineering Innovation',
+    category: 'INNOVATION',
     description:
-      'Learning web technologies and experimenting with interactive digital experiences.',
+      'Turning engineering concepts into practical solutions through design, fabrication and experimentation.',
     symbol: '⌘',
   },
 ]
@@ -42,47 +42,72 @@ const modes = {
     label: 'MECHANICAL MODE',
     title: 'Engineering in motion.',
     description:
-      'A foundation in mechanical engineering, CAD design and practical problem solving.',
+      'Exploring mechanical systems, component functions and practical engineering concepts.',
     value: '01',
   },
-  logistics: {
-    label: 'LOGISTICS MODE',
-    title: 'Connecting the flow.',
+  cad: {
+    label: 'CAD DESIGN MODE',
+    title: 'Designing with precision.',
     description:
-      'Building knowledge of logistics fundamentals, freight forwarding and supply chain operations.',
+      'Exploring 3D modelling, part design, assemblies and engineering drawings using CAD tools.',
     value: '02',
   },
-  digital: {
-    label: 'DIGITAL MODE',
-    title: 'Creating with technology.',
+  innovation: {
+    label: 'INNOVATION MODE',
+    title: 'Ideas into reality.',
     description:
-      'Exploring web development, programming fundamentals and creative digital tools.',
+      'Experimenting with mechanical concepts, fabrication techniques and innovative engineering solutions.',
     value: '03',
   },
 }
 
 type Mode = keyof typeof modes
 
+// PREMIUM SCROLL REVEAL
 const revealUp: Variants = {
   hidden: {
     opacity: 0,
-    y: 35,
+    y: 45,
+    filter: 'blur(8px)',
   },
   visible: {
     opacity: 1,
     y: 0,
+    filter: 'blur(0px)',
     transition: {
-      duration: 0.7,
-      ease: 'easeOut',
+      duration: 0.85,
+      ease: [0.22, 1, 0.36, 1],
     },
   },
 }
 
+// STAGGERED CARD REVEAL
 const cardContainer: Variants = {
   hidden: {},
   visible: {
     transition: {
-      staggerChildren: 0.14,
+      staggerChildren: 0.18,
+      delayChildren: 0.1,
+    },
+  },
+}
+
+// EXPERIMENT CARD ANIMATION
+const cardReveal: Variants = {
+  hidden: {
+    opacity: 0,
+    y: 50,
+    scale: 0.96,
+    filter: 'blur(6px)',
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    filter: 'blur(0px)',
+    transition: {
+      duration: 0.8,
+      ease: [0.22, 1, 0.36, 1],
     },
   },
 }
@@ -92,7 +117,7 @@ function Playground() {
 
   const currentMode = modes[activeMode]
 
-  // Smooth cursor interaction for the Neural Core
+  // SMOOTH CURSOR INTERACTION
   const rawX = useMotionValue(0)
   const rawY = useMotionValue(0)
 
@@ -144,9 +169,9 @@ function Playground() {
             </h2>
 
             <p>
-              A space to explore ideas, experiment with concepts
-              and discover the intersection of engineering,
-              logistics and technology.
+              A space to explore mechanical concepts, experiment
+              with design ideas and discover new possibilities
+              through engineering and innovation.
             </p>
           </div>
         </motion.div>
@@ -188,9 +213,10 @@ function Playground() {
                 }}
                 animate={{
                   scale: [1, 1.025, 1],
+                  rotate: [0, 2, 0],
                 }}
                 transition={{
-                  duration: 5,
+                  duration: 6,
                   repeat: Infinity,
                   ease: 'easeInOut',
                 }}
@@ -227,8 +253,8 @@ function Playground() {
                   key={activeMode}
                   initial={{
                     opacity: 0,
-                    y: 18,
-                    filter: 'blur(5px)',
+                    y: 22,
+                    filter: 'blur(6px)',
                   }}
                   animate={{
                     opacity: 1,
@@ -237,12 +263,12 @@ function Playground() {
                   }}
                   exit={{
                     opacity: 0,
-                    y: -12,
+                    y: -15,
                     filter: 'blur(4px)',
                   }}
                   transition={{
-                    duration: 0.35,
-                    ease: 'easeOut',
+                    duration: 0.45,
+                    ease: [0.22, 1, 0.36, 1],
                   }}
                 >
                   <h3>{currentMode.title}</h3>
@@ -251,32 +277,38 @@ function Playground() {
               </AnimatePresence>
 
               <div className="mode-selector">
-                <button
+                <motion.button
                   className={activeMode === 'mechanical' ? 'active' : ''}
                   aria-pressed={activeMode === 'mechanical'}
                   onClick={() => setActiveMode('mechanical')}
+                  whileHover={{ x: 5 }}
+                  whileTap={{ scale: 0.97 }}
                 >
                   <span>01</span>
                   Mechanical
-                </button>
+                </motion.button>
 
-                <button
-                  className={activeMode === 'logistics' ? 'active' : ''}
-                  aria-pressed={activeMode === 'logistics'}
-                  onClick={() => setActiveMode('logistics')}
+                <motion.button
+                  className={activeMode === 'cad' ? 'active' : ''}
+                  aria-pressed={activeMode === 'cad'}
+                  onClick={() => setActiveMode('cad')}
+                  whileHover={{ x: 5 }}
+                  whileTap={{ scale: 0.97 }}
                 >
                   <span>02</span>
-                  Logistics
-                </button>
+                  CAD Design
+                </motion.button>
 
-                <button
-                  className={activeMode === 'digital' ? 'active' : ''}
-                  aria-pressed={activeMode === 'digital'}
-                  onClick={() => setActiveMode('digital')}
+                <motion.button
+                  className={activeMode === 'innovation' ? 'active' : ''}
+                  aria-pressed={activeMode === 'innovation'}
+                  onClick={() => setActiveMode('innovation')}
+                  whileHover={{ x: 5 }}
+                  whileTap={{ scale: 0.97 }}
                 >
                   <span>03</span>
-                  Digital
-                </button>
+                  Innovation
+                </motion.button>
               </div>
             </div>
           </div>
@@ -294,7 +326,7 @@ function Playground() {
           variants={revealUp}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true }}
+          viewport={{ once: true, amount: 0.3 }}
         >
           <span>⌁</span>
           AREAS OF EXPLORATION
@@ -313,10 +345,14 @@ function Playground() {
             <motion.article
               className="experiment-card"
               key={item.number}
-              variants={revealUp}
+              variants={cardReveal}
               whileHover={{
                 y: -8,
-                transition: { duration: 0.25 },
+                scale: 1.015,
+                transition: {
+                  duration: 0.3,
+                  ease: 'easeOut',
+                },
               }}
             >
               <div className="experiment-top">
@@ -327,10 +363,13 @@ function Playground() {
                 <motion.span
                   className="experiment-symbol"
                   whileHover={{
-                    rotate: 12,
+                    rotate: 15,
                     scale: 1.2,
                   }}
-                  transition={{ duration: 0.25 }}
+                  transition={{
+                    duration: 0.3,
+                    ease: 'easeOut',
+                  }}
                 >
                   {item.symbol}
                 </motion.span>
@@ -355,7 +394,7 @@ function Playground() {
           variants={revealUp}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true }}
+          viewport={{ once: true, amount: 0.5 }}
         >
           CURIOUS BY NATURE. ALWAYS BUILDING SOMETHING.
         </motion.p>

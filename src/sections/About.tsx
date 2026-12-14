@@ -5,29 +5,29 @@ import './About.css'
 const focusAreas = [
   {
     number: '01',
-    title: 'Mechanical Engineering',
-    description: 'My technical foundation',
+    title: 'SolidWorks',
+    description: '3D modelling and product design',
     icon: '⚙',
   },
   {
     number: '02',
-    title: 'Logistics & Supply Chain',
-    description: 'My professional direction',
+    title: 'Mechanical Design',
+    description: 'Design concepts and engineering drawings',
     icon: '◇',
   },
   {
     number: '03',
-    title: 'Technology & Innovation',
-    description: 'My curiosity for the future',
+    title: 'Manufacturing & Assembly',
+    description: 'From design to practical implementation',
     icon: '▦',
   },
 ]
 
 const stats = [
   { number: '01', label: 'Engineering Degree' },
-  { number: '03', label: 'Industrial Exposures' },
-  { number: '01', label: 'Major Project (HEV)' },
-  { number: '02', label: 'Career Domains' },
+  { number: '03', label: 'Industrial Internships' },
+  { number: '01', label: 'EV Conversion Project' },
+  { number: '02', label: 'CAD Software Tools' },
 ]
 
 const revealUp: Variants = {
@@ -130,10 +130,11 @@ function About() {
             <div className="visual-corner visual-corner-two"></div>
 
             <div className="blueprint-label">
-              <span>TECHNICAL FOUNDATION</span>
+              <span>MECHANICAL DESIGN</span>
               <span>FIG. 001</span>
             </div>
 
+            {/* ENGINEERING VISUAL */}
             <motion.div
               className="gear-illustration"
               animate={{ y: [0, -5, 0] }}
@@ -152,6 +153,7 @@ function About() {
 
             <div className="visual-divider"></div>
 
+            {/* TECHNICAL DESIGN VISUAL */}
             <motion.div
               className="logistics-visual"
               animate={{ y: [0, 4, 0] }}
@@ -161,35 +163,17 @@ function About() {
                 ease: 'easeInOut',
               }}
             >
-              <div className="route-route route-one"></div>
-              <div className="route-route route-two"></div>
-              <div className="route-node node-one"></div>
-              <div className="route-node node-two"></div>
-              <div className="route-node node-three"></div>
-
-              <div className="port-crane crane-one">
-                <span></span>
-                <i></i>
-              </div>
-
-              <div className="port-crane crane-two">
-                <span></span>
-                <i></i>
-              </div>
-
-              <div className="shipping-containers">
-                <span></span>
-                <span></span>
-                <span></span>
-              </div>
-
-              <div className="port-horizon"></div>
+              <div className="gear-ring gear-ring-one"></div>
+              <div className="gear-ring gear-ring-two"></div>
+              <div className="gear-center"></div>
+              <div className="gear-cross"></div>
+              <div className="gear-caption">DESIGN & ENGINEERING</div>
             </motion.div>
 
             <div className="visual-footer">
-              <span>MECHANICAL</span>
+              <span>DESIGN</span>
               <span>×</span>
-              <span>LOGISTICS</span>
+              <span>INNOVATION</span>
             </div>
           </motion.div>
 
@@ -215,7 +199,7 @@ function About() {
             >
               Engineering mindset.
               <br />
-              <span>Logistics vision.</span>
+              <span>Designing the future.</span>
             </motion.h2>
 
             <motion.div
@@ -232,21 +216,23 @@ function About() {
               </span>
 
               <p className="about-lead">
-                I'm Sivabalan, A Mechanical Engineering graduate
-                with a growing passion for Logistics and Supply
-                Chain Management.
+                I'm Sivabalan, a Mechanical Engineering graduate
+                with a strong interest in mechanical design,
+                product development and engineering innovation.
               </p>
 
               <p className="about-description">
-                I enjoy understanding how things work — from
-                engineering systems and manufacturing processes
-                to logistics operations and intelligent supply chains.
+                My engineering journey has helped me develop
+                an understanding of 3D modelling, 2D drafting,
+                mechanical components and manufacturing processes.
               </p>
 
               <p className="about-description">
-                My goal is to connect technical knowledge with
-                operational thinking and explore smarter ways
-                to move products, resources and ideas.
+                I enjoy transforming engineering concepts into
+                practical and manufacturable solutions. My goal
+                is to strengthen my design capabilities, learn
+                industry standards and contribute to innovative
+                engineering projects.
               </p>
             </motion.div>
           </div>
@@ -365,7 +351,7 @@ function About() {
 
               <div className="education-cgpa">
                 <span className="education-label">FINAL CGPA</span>
-                <strong>8.02 <small>/ 10</small></strong>
+                <strong>7.40 <small>/ 10</small></strong>
               </div>
             </div>
           </motion.div>

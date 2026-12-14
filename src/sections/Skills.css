@@ -361,7 +361,9 @@
   }
 }
 
-/* SKILLS HEADING OVERLAP FIX */
+/* =========================================
+   SKILLS HEADING OVERLAP FIX
+========================================= */
 
 .skills-heading-row {
   display: grid;
@@ -421,7 +423,9 @@
   }
 }
 
-/* FINAL SKILLS HEADING LAYOUT FIX */
+/* =========================================
+   FINAL SKILLS HEADING LAYOUT FIX
+========================================= */
 
 .skills-section .skills-container .skills-heading-row {
   display: flex !important;
@@ -464,7 +468,9 @@
   }
 }
 
-/* SKILL PROFICIENCY UPGRADE */
+/* =========================================
+   SKILL PROFICIENCY
+========================================= */
 
 .skill-card-heading {
   display: flex;
@@ -579,7 +585,9 @@
   color: #c9bda9;
 }
 
-/* PROFESSIONAL SKILLS */
+/* =========================================
+   PROFESSIONAL SKILLS
+========================================= */
 
 .professional-card {
   grid-column: 1 / -1;
@@ -601,7 +609,9 @@
   font-size: 11px;
 }
 
-/* PROFICIENCY LEGEND */
+/* =========================================
+   PROFICIENCY LEGEND
+========================================= */
 
 .skills-legend {
   display: flex;
@@ -638,7 +648,7 @@
 
 .legend-item.basic {
   color: #c9bda9;
-   border-color: rgba(201, 189, 169, 0.5);
+  border-color: rgba(201, 189, 169, 0.5);
 }
 
 .legend-item.learning {
@@ -646,7 +656,9 @@
   border-color: rgba(69, 197, 255, 0.5);
 }
 
-/* RESPONSIVE */
+/* =========================================
+   RESPONSIVE SKILL CARDS
+========================================= */
 
 @media (max-width: 900px) {
   .skill-tags {
@@ -664,7 +676,7 @@
   }
 
   .professional-card {
-    grid-column: auto;
+    grid-column: 1 / -1;
   }
 
   .skills-legend {
@@ -685,7 +697,10 @@
     font-size: 8px;
   }
 }
-/* FIX: Keep all four skill cards in a 2 × 2 grid */
+
+/* =========================================
+   PROFESSIONAL SKILLS CENTER ALIGNMENT
+========================================= */
 
 .skills-grid {
   display: grid;
@@ -693,18 +708,22 @@
   gap: 16px;
 }
 
-.skill-card:last-child {
-  grid-column: auto !important;
-  width: 100%;
+.skills-grid .professional-card {
+  grid-column: 1 / -1 !important;
+  width: min(100%, 560px);
+  justify-self: center;
 }
 
-/* Mobile layout */
+/* MOBILE: FULL WIDTH */
+
 @media (max-width: 700px) {
   .skills-grid {
     grid-template-columns: 1fr;
   }
 
-  .skill-card:last-child {
-    grid-column: auto !important;
+  .skills-grid .professional-card {
+    grid-column: 1 !important;
+    width: 100%;
+    justify-self: stretch;
   }
 }

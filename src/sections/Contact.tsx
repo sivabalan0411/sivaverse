@@ -26,60 +26,69 @@ const contactLinks = [
   },
 ];
 
+// PREMIUM REVEAL ANIMATION
 const revealUp: Variants = {
   hidden: {
     opacity: 0,
-    y: 35,
+    y: 45,
+    filter: "blur(8px)",
   },
   visible: {
     opacity: 1,
     y: 0,
+    filter: "blur(0px)",
     transition: {
-      duration: 0.75,
-      ease: "easeOut",
+      duration: 0.85,
+      ease: [0.22, 1, 0.36, 1],
     },
   },
 };
 
+// LEFT SLIDE ANIMATION
 const revealLeft: Variants = {
   hidden: {
     opacity: 0,
-    x: -45,
+    x: -50,
+    filter: "blur(6px)",
   },
   visible: {
     opacity: 1,
     x: 0,
+    filter: "blur(0px)",
     transition: {
-      duration: 0.8,
-      ease: "easeOut",
+      duration: 0.9,
+      ease: [0.22, 1, 0.36, 1],
     },
   },
 };
 
-;
-
+// CONTACT CARD STAGGER
 const cardContainer: Variants = {
   hidden: {},
   visible: {
     transition: {
-      staggerChildren: 0.16,
+      staggerChildren: 0.18,
+      delayChildren: 0.1,
     },
   },
 };
 
+// CONTACT CARD REVEAL
 const cardReveal: Variants = {
   hidden: {
     opacity: 0,
-    x: 35,
-    y: 10,
+    x: 40,
+    y: 15,
+    filter: "blur(6px)",
   },
   visible: {
     opacity: 1,
     x: 0,
     y: 0,
+    filter: "blur(0px)",
     transition: {
-      duration: 0.6,
-      ease: "easeOut",
+      duration: 0.8,
+      ease: [0.22, 1, 0.36, 1],
     },
   },
 };
@@ -96,20 +105,20 @@ function Contact() {
           variants={revealUp}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.25 }}
+          viewport={{ once: true, amount: 0.2 }}
         >
           <p className="contact-eyebrow">06 / GET IN TOUCH</p>
 
-          <motion.h2>
+          <h2>
             Have a project
             <br />
             or opportunity<span>?</span>
-          </motion.h2>
+          </h2>
 
           <p className="contact-intro">
             I'm open to connecting, learning and exploring
-            opportunities across engineering, logistics
-            and technology.
+            opportunities across mechanical engineering,
+            design and technology.
           </p>
         </motion.div>
 
@@ -147,17 +156,20 @@ function Contact() {
               whileHover={{
                 y: -5,
                 scale: 1.025,
+                transition: { duration: 0.3 },
               }}
               whileTap={{
                 scale: 0.96,
               }}
             >
               <span>GET IN TOUCH</span>
+
               <motion.span
                 whileHover={{
                   x: 5,
                   y: -4,
                 }}
+                transition={{ duration: 0.25 }}
               >
                 ↗
               </motion.span>
@@ -185,7 +197,8 @@ function Contact() {
                   x: 7,
                   scale: 1.015,
                   transition: {
-                    duration: 0.25,
+                    duration: 0.3,
+                    ease: "easeOut",
                   },
                 }}
                 whileTap={{
@@ -208,6 +221,7 @@ function Contact() {
                     x: 5,
                     y: -5,
                   }}
+                  transition={{ duration: 0.25 }}
                 >
                   ↗
                 </motion.span>
@@ -238,17 +252,20 @@ function Contact() {
             whileHover={{
               y: -4,
               scale: 1.04,
+              transition: { duration: 0.3 },
             }}
             whileTap={{
               scale: 0.96,
             }}
           >
             VIEW RESUME
+
             <motion.span
               whileHover={{
                 x: 4,
                 y: -4,
               }}
+              transition={{ duration: 0.25 }}
             >
               ↗
             </motion.span>
@@ -261,16 +278,19 @@ function Contact() {
           className="contact-footer"
           initial={{
             opacity: 0,
-            y: 20,
+            y: 25,
+            filter: "blur(5px)",
           }}
           whileInView={{
             opacity: 1,
             y: 0,
+            filter: "blur(0px)",
           }}
-          viewport={{ once: true }}
+          viewport={{ once: true, amount: 0.3 }}
           transition={{
-            duration: 0.7,
-            delay: 0.15,
+            duration: 0.85,
+            delay: 0.1,
+            ease: [0.22, 1, 0.36, 1],
           }}
         >
           <span>© 2026 SIVABALAN</span>

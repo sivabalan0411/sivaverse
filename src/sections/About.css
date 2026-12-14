@@ -896,3 +896,19 @@
     margin-top: 18px;
   }
 }
+/* FINAL EXPLORE BUTTON POSITION */
+.hero-outside-content .explore-btn {
+  position: relative !important;
+  top: 120px !important;
+  transform: none !important;
+  margin: 0 auto !important;
+}
+
+/* Mobile adjustment */
+@media (max-width: 768px) {
+  .hero-outside-content .explore-btn {
+    top: 24px !important;
+    transform: none !important;
+    margin: 0 auto !important;
+  }
+}

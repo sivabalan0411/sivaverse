@@ -1,5 +1,7 @@
+
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
+import Lenis from 'lenis'
 import './App.css'
 
 import NeuralCore from './components/NeuralCore'
@@ -33,6 +35,31 @@ function App() {
     }, 3100)
 
     return () => window.clearTimeout(timer)
+  }, [])
+
+  // PREMIUM LENIS SMOOTH SCROLLING
+  useEffect(() => {
+    const lenis = new Lenis({
+      duration: 1.2,
+      smoothWheel: true,
+      wheelMultiplier: 1,
+      touchMultiplier: 1,
+      anchors: true,
+    })
+
+    let animationFrameId: number
+
+    const raf = (time: number) => {
+      lenis.raf(time)
+      animationFrameId = requestAnimationFrame(raf)
+    }
+
+    animationFrameId = requestAnimationFrame(raf)
+
+    return () => {
+      cancelAnimationFrame(animationFrameId)
+      lenis.destroy()
+    }
   }, [])
 
   // Navbar scroll and active section detection
@@ -178,7 +205,6 @@ function App() {
 
       {/* HERO */}
       <main className="hero" id="home">
-        {/* REAL-TIME 3D NEURAL CORE */}
         <NeuralCore />
 
         {introComplete && (
@@ -252,50 +278,36 @@ function App() {
 
             {/* CENTRAL CONTENT */}
             <section className="hero-content">
-              {/* EYEBROW */}
               <motion.p
                 className="eyebrow"
                 {...textReveal}
                 transition={revealTransition(0, 0.9)}
               >
                 <span></span>
-                ENGINEERING × LOGISTICS × TECHNOLOGY
+                MECHANICAL DESIGN × ENGINEERING × INNOVATION
               </motion.p>
 
-              {/* NAME */}
               <motion.h1
                 {...textReveal}
                 transition={revealTransition(0.65, 1)}
               >
-                SIVABALAN<span>.</span>
+                SIVABALAN<span></span>
               </motion.h1>
 
-              {/* PROFESSIONAL TITLES */}
               <motion.div
                 className="hero-titles"
                 {...textReveal}
                 transition={revealTransition(1.35, 0.9)}
               >
                 <h2>Mechanical Engineering Graduate</h2>
-
                 <h2>
-                  <span>Logistics & Supply Chain Professional</span>
+                  <span>Design Engineer</span>
                 </h2>
               </motion.div>
             </section>
 
-            {/* DESCRIPTION + EXPLORE BUTTON */}
+            {/* EXPLORE BUTTON */}
             <section className="hero-outside-content">
-              <motion.p
-                className="hero-description"
-                {...textReveal}
-                transition={revealTransition(2.2, 0.9)}
-              >
-                Exploring the intersection of engineering, technology
-                and intelligent supply chains. Building ideas into
-                meaningful experiences.
-              </motion.p>
-
               <motion.a
                 href="#about"
                 className="explore-btn"

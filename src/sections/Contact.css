@@ -380,3 +380,17 @@
     transition: none !important;
   }
 }
+/* MOBILE — CENTER VIEW RESUME BUTTON */
+@media screen and (max-width: 768px) {
+  .resume-banner {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+  }
+
+  .resume-banner .resume-download-button {
+    align-self: center !important;
+    margin: 20px auto 0 !important;
+  }
+}

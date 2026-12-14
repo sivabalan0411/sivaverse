@@ -17,19 +17,6 @@ const skillGroups = [
   },
   {
     number: '02',
-    title: 'Logistics & Supply Chain',
-    description: 'Building a foundation in logistics and supply chain operations.',
-    badge: 'CURRENTLY LEARNING',
-    skills: [
-      { name: 'Logistics Fundamentals', level: 'Learning', bars: 1, type: 'learning' },
-      { name: 'Supply Chain Management', level: 'Learning', bars: 1, type: 'learning' },
-      { name: 'Procurement Basics', level: 'Learning', bars: 1, type: 'learning' },
-      { name: 'Freight Forwarding', level: 'Learning', bars: 1, type: 'learning' },
-      { name: 'Inventory Basics', level: 'Learning', bars: 1, type: 'learning' },
-    ],
-  },
-  {
-    number: '03',
     title: 'Programming & Technology',
     description: 'Academic programming exposure and developing web skills.',
     badge: 'FOUNDATIONAL KNOWLEDGE',
@@ -58,34 +45,45 @@ const proficiencyLevels = [
   { label: 'Learning', type: 'learning' },
 ]
 
+// SMOOTH REVEAL ANIMATION
 const revealUp: Variants = {
   hidden: {
     opacity: 0,
-    y: 30,
+    y: 45,
+    filter: 'blur(8px)',
   },
   visible: {
     opacity: 1,
     y: 0,
+    filter: 'blur(0px)',
     transition: {
-      duration: 0.65,
+      duration: 0.8,
+      ease: [0.22, 1, 0.36, 1],
     },
   },
 }
 
+// STAGGER ANIMATION
 const staggerContainer: Variants = {
   hidden: {},
   visible: {
     transition: {
-      staggerChildren: 0.15,
+      staggerChildren: 0.18,
+      delayChildren: 0.1,
     },
   },
 }
 
-const legendContainer: Variants = {
-  hidden: {},
+// SKILL BAR ANIMATION
+const barReveal: Variants = {
+  hidden: {
+    scaleX: 0,
+  },
   visible: {
+    scaleX: 1,
     transition: {
-      staggerChildren: 0.12,
+      duration: 0.65,
+      ease: [0.22, 1, 0.36, 1],
     },
   },
 }
@@ -95,22 +93,24 @@ function Skills() {
     <section className="skills-section" id="skills">
       <div className="skills-container">
 
+        {/* SECTION EYEBROW */}
         <motion.p
           className="skills-eyebrow"
           variants={revealUp}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true }}
+          viewport={{ once: true, amount: 0.5 }}
         >
           04 / MY EXPERTISE
         </motion.p>
 
+        {/* SECTION HEADING */}
         <motion.div
           className="skills-heading-row"
           variants={revealUp}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true }}
+          viewport={{ once: true, amount: 0.3 }}
         >
           <h2 className="skills-heading">
             Skills &
@@ -120,23 +120,27 @@ function Skills() {
 
           <p className="skills-intro">
             A combination of engineering knowledge,
-            digital tools and developing supply chain expertise.
+            digital tools and developing technical capabilities.
           </p>
         </motion.div>
 
+        {/* SKILL CARDS */}
         <motion.div
           className="skills-grid"
           variants={staggerContainer}
-          initial="visible"
-          animate="visible"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.15 }}
         >
           {skillGroups.map((group) => (
             <motion.article
               className="skill-card"
               key={group.number}
               variants={revealUp}
-              whileHover={{ y: -7 }}
-              transition={{ duration: 0.25 }}
+              whileHover={{
+                y: -7,
+                transition: { duration: 0.3, ease: 'easeOut' },
+              }}
             >
 
               <div className="skill-card-top">
@@ -171,24 +175,26 @@ function Skills() {
                       </small>
                     )}
 
-                    <div
+                    <motion.div
                       className="skill-meter"
                       aria-label={`${skill.level} level`}
+                      initial="hidden"
+                      whileInView="visible"
+                      viewport={{ once: true, amount: 0.8 }}
                     >
                       {[1, 2, 3, 4].map((bar) => (
                         <motion.span
                           key={bar}
                           className={bar <= skill.bars ? 'active' : ''}
-                          initial={{ scaleX: 0 }}
-                          animate={{ scaleX: 1 }}
+                          variants={barReveal}
                           transition={{
-                            duration: 0.4,
-                            delay: bar * 0.08,
+                            duration: 0.6,
+                            delay: bar * 0.1,
                           }}
                           style={{ transformOrigin: 'left' }}
                         />
                       ))}
-                    </div>
+                    </motion.div>
 
                     <span className="skill-level">
                       {skill.level}
@@ -200,14 +206,17 @@ function Skills() {
             </motion.article>
           ))}
 
+          {/* PROFESSIONAL SKILLS */}
           <motion.article
             className="skill-card professional-card"
             variants={revealUp}
-            whileHover={{ y: -7 }}
-            transition={{ duration: 0.25 }}
+            whileHover={{
+              y: -7,
+              transition: { duration: 0.3, ease: 'easeOut' },
+            }}
           >
             <div className="skill-card-top">
-              <span>04</span>
+              <span>03</span>
               <span className="skill-dot" />
             </div>
 
@@ -221,7 +230,10 @@ function Skills() {
               {professionalSkills.map((skill) => (
                 <motion.span
                   key={skill}
-                  whileHover={{ y: -4, scale: 1.04 }}
+                  whileHover={{
+                    y: -4,
+                    scale: 1.04,
+                  }}
                   transition={{ duration: 0.2 }}
                 >
                   {skill}
@@ -231,10 +243,10 @@ function Skills() {
           </motion.article>
         </motion.div>
 
-        {/* Proficiency Level Animation */}
+        {/* PROFICIENCY LEVEL */}
         <motion.div
           className="skills-legend"
-          variants={legendContainer}
+          variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
@@ -262,12 +274,13 @@ function Skills() {
           ))}
         </motion.div>
 
+        {/* CLOSING TEXT */}
         <motion.p
           className="skills-note"
           variants={revealUp}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true }}
+          viewport={{ once: true, amount: 0.5 }}
         >
           ALWAYS LEARNING. ALWAYS IMPROVING.
         </motion.p>

@@ -10,6 +10,7 @@ import {
 import type { MouseEvent } from 'react'
 import './Playground.css'
 
+
 const experiments = [
   {
     number: '01',
@@ -18,6 +19,7 @@ const experiments = [
     description:
       'Exploring mechanical systems, engineering principles and practical design solutions.',
     symbol: '⚙',
+    theme: 'mechanical',
   },
   {
     number: '02',
@@ -26,6 +28,7 @@ const experiments = [
     description:
       'Exploring 3D modelling, component design, assemblies and engineering drawings.',
     symbol: '◇',
+    theme: 'cad',
   },
   {
     number: '03',
@@ -34,6 +37,7 @@ const experiments = [
     description:
       'Turning engineering concepts into practical solutions through design, fabrication and experimentation.',
     symbol: '⌘',
+    theme: 'innovation',
   },
 ]
 
@@ -343,7 +347,7 @@ function Playground() {
         >
           {experiments.map((item) => (
             <motion.article
-              className="experiment-card"
+              className={`experiment-card experiment-${item.theme}`}
               key={item.number}
               variants={cardReveal}
               whileHover={{

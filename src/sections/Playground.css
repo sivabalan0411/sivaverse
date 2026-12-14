@@ -685,3 +685,227 @@
     transition: none !important;
   }
 }
+
+/* =========================================
+   SIVAVERSE — THREE DISTINCT PLAYGROUND THEMES
+========================================= */
+
+/* 01 — MECHANICAL THINKING / AMBER */
+
+.experiment-mechanical {
+  --experiment-color: #D99A32;
+  --experiment-rgb: 217, 154, 50;
+}
+
+.experiment-mechanical .experiment-symbol {
+  color: var(--experiment-color);
+  text-shadow: 0 0 16px rgba(var(--experiment-rgb), 0.35);
+}
+
+/* 02 — CAD DESIGN / ELECTRIC CYAN */
+
+.experiment-cad {
+  --experiment-color: #45B8D8;
+  --experiment-rgb: 69, 184, 216;
+}
+
+.experiment-cad .experiment-symbol {
+  color: var(--experiment-color);
+  text-shadow: 0 0 16px rgba(var(--experiment-rgb), 0.4);
+}
+
+/* 03 — ENGINEERING INNOVATION / VIOLET */
+
+.experiment-innovation {
+  --experiment-color: #A78BFA;
+  --experiment-rgb: 167, 139, 250;
+}
+
+.experiment-innovation .experiment-symbol {
+  color: var(--experiment-color);
+  text-shadow: 0 0 16px rgba(var(--experiment-rgb), 0.4);
+}
+
+/* SHARED INDIVIDUAL CARD STYLING */
+
+.experiment-mechanical,
+.experiment-cad,
+.experiment-innovation {
+  border-color: rgba(var(--experiment-rgb), 0.25);
+  background: linear-gradient(
+    145deg,
+    rgba(var(--experiment-rgb), 0.055),
+    transparent 75%
+  );
+}
+
+.experiment-mechanical::before,
+.experiment-cad::before,
+.experiment-innovation::before {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--experiment-color),
+    transparent
+  );
+}
+
+.experiment-mechanical:hover,
+.experiment-cad:hover,
+.experiment-innovation:hover {
+  border-color: rgba(var(--experiment-rgb), 0.8);
+  background: linear-gradient(
+    145deg,
+    rgba(var(--experiment-rgb), 0.12),
+    transparent
+  );
+  box-shadow: 0 15px 35px rgba(var(--experiment-rgb), 0.1);
+}
+
+.experiment-mechanical .experiment-top > span:first-child,
+.experiment-mechanical .experiment-bottom,
+.experiment-mechanical .experiment-bottom span:last-child {
+  color: #D99A32;
+}
+
+.experiment-cad .experiment-top > span:first-child,
+.experiment-cad .experiment-bottom,
+.experiment-cad .experiment-bottom span:last-child {
+  color: #45B8D8;
+}
+
+.experiment-innovation .experiment-top > span:first-child,
+.experiment-innovation .experiment-bottom,
+.experiment-innovation .experiment-bottom span:last-child {
+  color: #A78BFA;
+}
+
+.experiment-mechanical .experiment-bottom,
+.experiment-cad .experiment-bottom,
+.experiment-innovation .experiment-bottom {
+  border-top-color: rgba(var(--experiment-rgb), 0.2);
+}
+
+/* =========================================
+   NEURAL CORE — ACTIVE MODE COLORS
+========================================= */
+
+/* MECHANICAL — AMBER */
+
+.core-mechanical .core-ring {
+  border-color: rgba(217, 154, 50, 0.65);
+}
+
+.core-mechanical .ring-three {
+  border-color: #D99A32;
+  box-shadow: 0 0 25px rgba(217, 154, 50, 0.2);
+}
+
+.core-mechanical .core-center {
+  border-color: #D99A32;
+  background: radial-gradient(circle, #6b421a, #17100a 75%);
+  box-shadow: 0 0 30px rgba(217, 154, 50, 0.3);
+}
+
+.core-mechanical .core-center span {
+  color: #FFE0A9;
+  text-shadow: 0 0 15px rgba(217, 154, 50, 0.7);
+}
+
+.core-mechanical .core-particle {
+  background: #D99A32;
+  box-shadow: 0 0 15px #D99A32;
+}
+
+/* CAD — CYAN */
+
+.core-cad .core-ring {
+  border-color: rgba(69, 184, 216, 0.7);
+}
+
+.core-cad .ring-three {
+  border-color: #45B8D8;
+  box-shadow: 0 0 25px rgba(69, 184, 216, 0.22);
+}
+
+.core-cad .core-center {
+  border-color: #45B8D8;
+  background: radial-gradient(circle, #15516a, #07151c 75%);
+  box-shadow:
+    0 0 30px rgba(69, 184, 216, 0.3),
+    inset 0 0 20px rgba(69, 184, 216, 0.15);
+}
+
+.core-cad .core-center span {
+  color: #C8F5FF;
+  text-shadow: 0 0 15px rgba(69, 184, 216, 0.7);
+}
+
+.core-cad .core-particle {
+  background: #45B8D8;
+  box-shadow: 0 0 15px #45B8D8;
+}
+
+/* INNOVATION — VIOLET */
+
+.core-innovation .core-ring {
+  border-color: rgba(167, 139, 250, 0.7);
+}
+
+.core-innovation .ring-three {
+  border-color: #A78BFA;
+  box-shadow: 0 0 25px rgba(167, 139, 250, 0.22);
+}
+
+.core-innovation .core-center {
+  border-color: #A78BFA;
+  background: radial-gradient(circle, #49347d, #171126 75%);
+  box-shadow:
+    0 0 30px rgba(167, 139, 250, 0.3),
+    inset 0 0 20px rgba(167, 139, 250, 0.15);
+}
+
+.core-innovation .core-center span {
+  color: #E9DEFF;
+  text-shadow: 0 0 15px rgba(167, 139, 250, 0.7);
+}
+
+.core-innovation .core-particle {
+  background: #A78BFA;
+  box-shadow: 0 0 15px #A78BFA;
+}
+
+/* ACTIVE MODE SELECTOR */
+
+.mode-selector button:nth-child(1).active {
+  border-color: #D99A32;
+  background: rgba(217, 154, 50, 0.1);
+  color: #D99A32;
+  box-shadow: 0 0 15px rgba(217, 154, 50, 0.1);
+}
+
+.mode-selector button:nth-child(2).active {
+  border-color: #45B8D8;
+  background: rgba(69, 184, 216, 0.1);
+  color: #45B8D8;
+  box-shadow: 0 0 15px rgba(69, 184, 216, 0.1);
+}
+
+.mode-selector button:nth-child(3).active {
+  border-color: #A78BFA;
+  background: rgba(167, 139, 250, 0.1);
+  color: #A78BFA;
+  box-shadow: 0 0 15px rgba(167, 139, 250, 0.1);
+}
+
+.mode-selector button:nth-child(1).active span {
+  color: #D99A32;
+}
+
+.mode-selector button:nth-child(2).active span {
+  color: #45B8D8;
+}
+
+.mode-selector button:nth-child(3).active span {
+  color: #A78BFA;
+}

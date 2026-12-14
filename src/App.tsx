@@ -283,7 +283,7 @@ function App() {
                 {...textReveal}
                 transition={revealTransition(0, 0.9)}
               >
-                <span></span>
+                
                 MECHANICAL DESIGN × ENGINEERING × INNOVATION
               </motion.p>
 

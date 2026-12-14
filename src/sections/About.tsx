@@ -114,7 +114,7 @@ function About() {
         {/* MAIN ABOUT GRID */}
         <div className="about-main-grid">
 
-          {/* LEFT VISUAL */}
+          {/* LEFT VISUAL — CAD BLUEPRINT */}
           <motion.div
             className="about-visual"
             variants={revealLeft}
@@ -129,52 +129,191 @@ function About() {
             <div className="visual-corner visual-corner-one"></div>
             <div className="visual-corner visual-corner-two"></div>
 
-            <div className="blueprint-label">
-              <span>MECHANICAL DESIGN</span>
-              <span>FIG. 001</span>
+            {/* BLUEPRINT HEADER */}
+            <div className="cad-blueprint-header">
+              <div className="cad-brand">
+                <span className="cad-brand-icon">⌬</span>
+                <span>
+                  CAD
+                  <br />
+                  PORTFOLIO
+                </span>
+              </div>
+
+              <span className="cad-owner">SIVABALAN</span>
             </div>
 
-            {/* ENGINEERING VISUAL */}
-            <motion.div
-              className="gear-illustration"
-              animate={{ y: [0, -5, 0] }}
-              transition={{
-                duration: 5,
-                repeat: Infinity,
-                ease: 'easeInOut',
-              }}
-            >
-              <div className="gear-ring gear-ring-one"></div>
-              <div className="gear-ring gear-ring-two"></div>
-              <div className="gear-center"></div>
-              <div className="gear-cross"></div>
-              <div className="gear-caption">MECHANICAL SYSTEMS</div>
-            </motion.div>
+            {/* MECHANICAL CAD ILLUSTRATION */}
+            <div className="cad-main-visual">
 
-            <div className="visual-divider"></div>
+              <div className="cad-orbit cad-orbit-one"></div>
+              <div className="cad-orbit cad-orbit-two"></div>
 
-            {/* TECHNICAL DESIGN VISUAL */}
-            <motion.div
-              className="logistics-visual"
-              animate={{ y: [0, 4, 0] }}
-              transition={{
-                duration: 6,
-                repeat: Infinity,
-                ease: 'easeInOut',
-              }}
-            >
-              <div className="gear-ring gear-ring-one"></div>
-              <div className="gear-ring gear-ring-two"></div>
-              <div className="gear-center"></div>
-              <div className="gear-cross"></div>
-              <div className="gear-caption">DESIGN & ENGINEERING</div>
-            </motion.div>
+              <svg
+                className="cad-mechanical-svg"
+                viewBox="0 0 420 320"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-label="Technical mechanical gear and shaft illustration"
+                role="img"
+              >
+                {/* Technical construction axes */}
+                <path
+                  d="M20 160H400 M210 12V308"
+                  className="cad-axis"
+                />
 
-            <div className="visual-footer">
+                {/* Rear gear */}
+                <g transform="translate(132 160)">
+                  <circle r="76" className="cad-gear-outline" />
+                  <circle r="57" className="cad-gear-outline" />
+                  <circle r="25" className="cad-gear-outline" />
+                  <circle r="10" className="cad-gear-detail" />
+
+                  {Array.from({ length: 12 }, (_, i) => (
+                    <rect
+                      key={i}
+                      x="-6"
+                      y="-91"
+                      width="12"
+                      height="19"
+                      rx="2"
+                      className="cad-gear-tooth"
+                      transform={`rotate(${i * 30})`}
+                    />
+                  ))}
+
+                  <path
+                    d="M-52 0H52 M0 -52V52"
+                    className="cad-gear-detail"
+                  />
+                </g>
+
+                {/* Main gear */}
+                <g transform="translate(235 160)">
+                  <circle r="92" className="cad-gear-outline" />
+                  <circle r="72" className="cad-gear-outline" />
+                  <circle r="39" className="cad-gear-outline" />
+                  <circle r="18" className="cad-gear-detail" />
+
+                  {Array.from({ length: 16 }, (_, i) => (
+                    <rect
+                      key={i}
+                      x="-7"
+                      y="-107"
+                      width="14"
+                      height="22"
+                      rx="2"
+                      className="cad-gear-tooth"
+                      transform={`rotate(${i * 22.5})`}
+                    />
+                  ))}
+
+                  <path
+                    d="M-64 0H64 M0 -64V64"
+                    className="cad-gear-detail"
+                  />
+                </g>
+
+                {/* Connecting shaft */}
+                <path
+                  d="M235 160L390 160"
+                  className="cad-shaft"
+                />
+
+                <path
+                  d="M235 147L390 147 M235 173L390 173"
+                  className="cad-shaft-detail"
+                />
+
+                {/* Shaft collars */}
+                <rect
+                  x="310"
+                  y="133"
+                  width="19"
+                  height="54"
+                  rx="3"
+                  className="cad-collar"
+                />
+
+                <rect
+                  x="365"
+                  y="138"
+                  width="13"
+                  height="44"
+                  rx="2"
+                  className="cad-collar"
+                />
+
+                {/* Measurement indicators */}
+                <path
+                  d="M132 54V30H235V54"
+                  className="cad-measure"
+                />
+
+                <path
+                  d="M132 30L127 35 M132 30L137 35 M235 30L230 35 M235 30L240 35"
+                  className="cad-measure"
+                />
+
+                <circle cx="132" cy="160" r="3" className="cad-point" />
+                <circle cx="235" cy="160" r="3" className="cad-point" />
+              </svg>
+
+              <div className="cad-dimension cad-dimension-top">
+                GEAR ASSEMBLY / 001
+              </div>
+
+              <div className="cad-dimension cad-dimension-left">
+                3D MECHANICAL MODEL
+              </div>
+
+              <div className="cad-dimension cad-dimension-right">
+                SOLIDWORKS
+              </div>
+            </div>
+
+            {/* BLUEPRINT DIVIDER */}
+            <div className="cad-technical-divider"></div>
+
+            {/* DESIGN CAPABILITIES */}
+            <div className="cad-capabilities">
+
+              <div className="cad-capability">
+                <span>01</span>
+                <div>
+                  <strong>ASSEMBLY</strong>
+                  <small>DESIGN</small>
+                </div>
+              </div>
+
+              <div className="cad-capability">
+                <span>02</span>
+                <div>
+                  <strong>3D PART</strong>
+                  <small>MODELING</small>
+                </div>
+              </div>
+
+              <div className="cad-capability">
+                <span>03</span>
+                <div>
+                  <strong>SURFACE</strong>
+                  <small>MODELING</small>
+                </div>
+              </div>
+
+            </div>
+
+            {/* BLUEPRINT FOOTER */}
+            <div className="cad-blueprint-footer">
               <span>DESIGN</span>
               <span>×</span>
-              <span>INNOVATION</span>
+              <span>MODEL</span>
+              <span>×</span>
+              <span>INNOVATE</span>
             </div>
+
           </motion.div>
 
           {/* CENTRE INTRODUCTION */}

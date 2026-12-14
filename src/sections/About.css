@@ -34,331 +34,386 @@
   align-items: center;
 }
 
-/* LEFT VISUAL */
+/* =================================
+   CAD BLUEPRINT VISUAL
+================================= */
 
 .about-visual {
   position: relative;
-  min-height: 470px;
-  height: 100%;
-  max-height: 530px;
+  min-height: 530px;
+  height: 530px;
+  max-height: none;
   overflow: hidden;
-  border: 1px solid rgba(197, 164, 94, 0.55);
-  border-radius: 4px;
+
+  border: 1px solid rgba(56, 164, 255, 0.55);
+  border-radius: 5px;
+
   background:
-    linear-gradient(
-      180deg,
-      rgba(197, 164, 94, 0.04),
-      transparent 45%,
-      rgba(177, 107, 22, 0.18)
+    radial-gradient(
+      ellipse at 50% 50%,
+      rgba(20, 107, 190, 0.18),
+      transparent 55%
     ),
-    #10100e;
-  box-shadow: 0 0 35px rgba(197, 164, 94, 0.04);
+    linear-gradient(145deg, #071522, #030a12 75%);
+
+  box-shadow:
+    0 0 30px rgba(0, 135, 255, 0.07),
+    inset 0 0 35px rgba(0, 135, 255, 0.04);
+
   transition:
     border-color 0.4s ease,
     box-shadow 0.4s ease;
 }
 
 .about-visual:hover {
-  border-color: rgba(217, 164, 65, 0.9);
-  box-shadow: 0 0 40px rgba(197, 164, 94, 0.12);
+  border-color: #42baff;
+  box-shadow:
+    0 0 40px rgba(0, 145, 255, 0.15),
+    inset 0 0 35px rgba(0, 135, 255, 0.07);
 }
 
-.visual-grid {
+/* BLUEPRINT GRID */
+
+.about-visual .visual-grid {
   position: absolute;
   inset: 0;
+
   background-image:
-    linear-gradient(rgba(197, 164, 94, 0.09) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(197, 164, 94, 0.09) 1px, transparent 1px);
-  background-size: 28px 28px;
-  mask-image: linear-gradient(to bottom, black, transparent 90%);
-  animation: blueprintPulse 7s ease-in-out infinite alternate;
+    linear-gradient(rgba(57, 153, 219, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(57, 153, 219, 0.12) 1px, transparent 1px);
+
+  background-size: 35px 35px;
+
+  mask-image: linear-gradient(
+    to bottom,
+    black,
+    black 75%,
+    transparent
+  );
+
+  animation: cadBlueprintPulse 7s ease-in-out infinite alternate;
 }
 
-@keyframes blueprintPulse {
+@keyframes cadBlueprintPulse {
   from {
     opacity: 0.45;
   }
+
   to {
     opacity: 0.9;
   }
 }
 
-.visual-corner {
+/* CORNER DETAILS */
+
+.about-visual .visual-corner {
   position: absolute;
   width: 30px;
   height: 30px;
-  border-color: #d9a441;
+  border-color: #42baff;
   border-style: solid;
-  z-index: 2;
+  z-index: 5;
 }
 
-.visual-corner-one {
+.about-visual .visual-corner-one {
   top: 12px;
   left: 12px;
   border-width: 1px 0 0 1px;
 }
 
-.visual-corner-two {
+.about-visual .visual-corner-two {
   bottom: 12px;
   right: 12px;
   border-width: 0 1px 1px 0;
 }
 
-.blueprint-label {
+/* BLUEPRINT HEADER */
+
+.cad-blueprint-header {
   position: absolute;
-  top: 25px;
-  left: 25px;
-  right: 25px;
+  top: 22px;
+  left: 22px;
+  right: 22px;
+  z-index: 3;
+
   display: flex;
   justify-content: space-between;
-  color: #c5a45e;
-  font-size: 8px;
-  letter-spacing: 2px;
+  align-items: center;
+
+  padding-bottom: 17px;
+  border-bottom: 1px solid rgba(56, 164, 255, 0.2);
+
+  color: #d9ecff;
 }
 
-/* ABSTRACT MECHANICAL GEAR */
+.cad-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
 
-.gear-illustration {
+  font-size: 10px;
+  line-height: 1.5;
+  letter-spacing: 3px;
+  font-weight: 600;
+}
+
+.cad-brand-icon {
+  font-size: 31px;
+  color: #42baff;
+}
+
+.cad-owner {
+  color: #70caff;
+  font-size: 9px;
+  letter-spacing: 2.5px;
+}
+
+/* MECHANICAL MODEL AREA */
+
+.cad-main-visual {
   position: absolute;
-  top: 65px;
-  left: 50%;
-  margin-left: -110px;
-  width: 220px;
-  height: 220px;
-}
-
-.gear-ring {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  border: 1px solid rgba(213, 164, 76, 0.7);
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  box-shadow: 0 0 25px rgba(213, 164, 76, 0.08);
-}
-
-.gear-ring-one {
-  width: 185px;
-  height: 185px;
-  border-style: dashed;
-  animation: gearRotate 35s linear infinite;
-}
-
-.gear-ring-two {
-  width: 125px;
-  height: 125px;
-  animation: gearRotateReverse 25s linear infinite;
-}
-
-@keyframes gearRotate {
-  from {
-    transform: translate(-50%, -50%) rotate(0deg);
-  }
-  to {
-    transform: translate(-50%, -50%) rotate(360deg);
-  }
-}
-
-@keyframes gearRotateReverse {
-  from {
-    transform: translate(-50%, -50%) rotate(360deg);
-  }
-  to {
-    transform: translate(-50%, -50%) rotate(0deg);
-  }
-}
-
-.gear-center {
-  position: absolute;
-  width: 40px;
-  height: 40px;
-  border: 2px solid #d9a441;
-  border-radius: 50%;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  box-shadow: 0 0 20px rgba(217, 164, 65, 0.3);
-}
-
-.gear-cross {
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(90deg, transparent 49.7%, rgba(217, 164, 65, 0.5) 50%, transparent 50.3%),
-    linear-gradient(0deg, transparent 49.7%, rgba(217, 164, 65, 0.5) 50%, transparent 50.3%);
-}
-
-.gear-caption {
-  position: absolute;
-  bottom: -12px;
-  width: 100%;
-  text-align: center;
-  color: #a99163;
-  font-size: 8px;
-  letter-spacing: 2px;
-}
-
-/* LOGISTICS VISUAL */
-
-.visual-divider {
-  position: absolute;
-  top: 57%;
+  top: 105px;
   left: 0;
+  right: 0;
+  height: 245px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ORBIT RINGS */
+
+.cad-orbit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+
+  border: 1px solid rgba(56, 164, 255, 0.24);
+  border-radius: 50%;
+
+  transform: translate(-50%, -50%);
+}
+
+.cad-orbit-one {
+  width: 230px;
+  height: 230px;
+  border-style: dashed;
+  animation: cadOrbit 35s linear infinite;
+}
+
+.cad-orbit-two {
+  width: 195px;
+  height: 195px;
+}
+
+@keyframes cadOrbit {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+/* SVG MECHANICAL ILLUSTRATION */
+
+.cad-mechanical-svg {
+  position: relative;
+  z-index: 2;
+
   width: 100%;
+  max-width: 420px;
+  overflow: visible;
+
+  filter: drop-shadow(
+    0 0 8px rgba(36, 153, 255, 0.2)
+  );
+}
+
+.cad-axis {
+  stroke: rgba(55, 166, 255, 0.35);
+  stroke-width: 0.8;
+  stroke-dasharray: 4 5;
+}
+
+.cad-gear-outline {
+  stroke: #67bdff;
+  stroke-width: 1.5;
+  fill: rgba(20, 105, 170, 0.07);
+}
+
+.cad-gear-detail {
+  stroke: #a6dfff;
+  stroke-width: 1.4;
+  fill: none;
+}
+
+.cad-gear-tooth {
+  fill: rgba(35, 130, 205, 0.28);
+  stroke: #5db8ff;
+  stroke-width: 1.2;
+}
+
+.cad-shaft {
+  stroke: #a9dfff;
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+
+.cad-shaft-detail {
+  stroke: #3c9ee9;
+  stroke-width: 1.3;
+}
+
+.cad-collar {
+  fill: rgba(25, 115, 190, 0.55);
+  stroke: #8ed0ff;
+  stroke-width: 1.5;
+}
+
+.cad-measure {
+  stroke: #3c9ee9;
+  stroke-width: 0.8;
+  fill: none;
+}
+
+.cad-point {
+  fill: #65c8ff;
+  filter: drop-shadow(0 0 5px #42baff);
+}
+
+/* MODEL LABELS */
+
+.cad-dimension {
+  position: absolute;
+  z-index: 3;
+
+  color: #70bce9;
+  font-size: 7px;
+  letter-spacing: 1.5px;
+}
+
+.cad-dimension-top {
+  top: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.cad-dimension-left {
+  left: 15px;
+  bottom: 5px;
+}
+
+.cad-dimension-right {
+  right: 15px;
+  bottom: 5px;
+}
+
+/* DIVIDER */
+
+.cad-technical-divider {
+  position: absolute;
+  top: 365px;
+  left: 22px;
+  right: 22px;
   height: 1px;
+
   background: linear-gradient(
     90deg,
     transparent,
-    #c5a45e,
+    rgba(66, 186, 255, 0.65),
     transparent
   );
 }
 
-.logistics-visual {
+/* CAPABILITY CARDS */
+
+.cad-capabilities {
   position: absolute;
-  bottom: 45px;
-  left: 0;
-  right: 0;
-  width: 100%;
-  height: 165px;
-  overflow: hidden;
-  background: linear-gradient(
-    180deg,
-    transparent,
-    rgba(184, 112, 27, 0.1)
-  );
+  top: 385px;
+  left: 15px;
+  right: 15px;
+
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
 }
 
-.port-horizon {
-  position: absolute;
-  bottom: 15px;
-  width: 100%;
-  height: 1px;
-  background: #c5a45e;
-  opacity: 0.6;
-}
+.cad-capability {
+  min-width: 0;
+  min-height: 64px;
+  padding: 10px 7px;
 
-.port-crane {
-  position: absolute;
-  bottom: 15px;
-  width: 2px;
-  height: 125px;
-  background: #c5a45e;
-  opacity: 0.7;
-}
-
-.port-crane span {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 65px;
-  height: 2px;
-  background: #c5a45e;
-}
-
-.port-crane i {
-  position: absolute;
-  top: 0;
-  left: 60px;
-  width: 1px;
-  height: 75px;
-  background: #c5a45e;
-}
-
-.crane-one {
-  left: 22%;
-}
-
-.crane-two {
-  left: 70%;
-  height: 95px;
-}
-
-.shipping-containers {
-  position: absolute;
-  bottom: 16px;
-  left: 35%;
   display: flex;
-  gap: 3px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  border: 1px solid rgba(56, 164, 255, 0.4);
+  border-radius: 5px;
+
+  background: rgba(7, 24, 40, 0.75);
+
+  transition:
+    border-color 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
 }
 
-.shipping-containers span {
-  display: block;
-  width: 35px;
-  height: 30px;
-  border: 1px solid rgba(217, 164, 65, 0.7);
-  background: rgba(217, 164, 65, 0.13);
+.cad-capability:hover {
+  border-color: #42baff;
+  background: rgba(25, 100, 160, 0.2);
+  box-shadow: 0 0 18px rgba(56, 164, 255, 0.15);
+  transform: translateY(-4px);
 }
 
-.route-route {
-  position: absolute;
-  height: 90px;
-  width: 180px;
-  border-top: 1px dashed #e2a83e;
-  border-radius: 50%;
-  transform: rotate(-20deg);
-}
-
-.route-one {
-  left: 10%;
-  top: 25px;
-}
-
-.route-two {
-  left: 45%;
-  top: 40px;
-}
-
-.route-node {
-  position: absolute;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #ffc15a;
-  box-shadow: 0 0 12px #d9a441;
-  animation: routeGlow 2.5s ease-in-out infinite alternate;
-}
-
-.node-one {
-  top: 25px;
-  left: 15%;
-}
-
-.node-two {
-  top: 60px;
-  left: 52%;
-  animation-delay: 0.7s;
-}
-
-.node-three {
-  top: 35px;
-  right: 12%;
-  animation-delay: 1.4s;
-}
-
-@keyframes routeGlow {
-  from {
-    opacity: 0.45;
-    box-shadow: 0 0 5px rgba(217, 164, 65, 0.4);
-  }
-  to {
-    opacity: 1;
-    box-shadow: 0 0 16px rgba(217, 164, 65, 0.9);
-  }
-}
-
-.visual-footer {
-  position: absolute;
-  bottom: 20px;
-  left: 25px;
-  display: flex;
-  gap: 10px;
-  color: #c5a45e;
+.cad-capability > span {
+  color: #42baff;
   font-size: 9px;
+}
+
+.cad-capability div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cad-capability strong {
+  color: #e4f4ff;
+  font-size: 8px;
+  letter-spacing: 0.7px;
+}
+
+.cad-capability small {
+  color: #70bce9;
+  font-size: 7px;
+  letter-spacing: 0.8px;
+}
+
+/* BLUEPRINT FOOTER */
+
+.cad-blueprint-footer {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 22px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+
+  color: #80cfff;
+  font-size: 8px;
   letter-spacing: 2px;
 }
 
-/* CENTRE STORY */
+/* =================================
+   CENTRE STORY
+================================= */
 
 .about-story {
   align-self: center;
@@ -388,6 +443,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
+
   color: #d5a64d;
   font-size: 10px;
   letter-spacing: 2.5px;
@@ -415,7 +471,9 @@
   margin-bottom: 14px;
 }
 
-/* RIGHT FOCUS CARDS */
+/* =================================
+   RIGHT FOCUS CARDS
+================================= */
 
 .about-details {
   display: flex;
@@ -426,15 +484,20 @@
 
 .about-detail {
   position: relative;
+
   display: flex;
   align-items: center;
   gap: 20px;
+
   min-height: 95px;
   padding: 20px;
+
   border: 1px solid rgba(197, 164, 94, 0.23);
   border-radius: 13px;
+
   background: rgba(15, 15, 14, 0.7);
   overflow: hidden;
+
   transition:
     border-color 0.35s ease,
     background 0.35s ease,
@@ -454,12 +517,14 @@
   left: -100%;
   width: 60%;
   height: 100%;
+
   background: linear-gradient(
     90deg,
     transparent,
     rgba(217, 164, 65, 0.07),
     transparent
   );
+
   transition: left 0.65s ease;
   pointer-events: none;
 }
@@ -476,17 +541,23 @@
   padding-left: 5px;
   margin-right: 5px;
 }
+
 .about-detail-icon {
   display: flex;
   align-items: center;
   justify-content: center;
+
   min-width: 48px;
   height: 48px;
+
   border-left: 1px solid rgba(197, 164, 94, 0.4);
+
   padding-left: 18px;
   margin-left: 3px;
+
   color: #d9a441;
   font-size: 28px;
+
   transition:
     color 0.3s ease,
     text-shadow 0.3s ease;
@@ -519,7 +590,9 @@
   transition: transform 0.3s ease;
 }
 
-/* BOTTOM GRID */
+/* =================================
+   BOTTOM GRID
+================================= */
 
 .about-bottom-grid {
   display: grid;
@@ -535,6 +608,7 @@
   display: flex;
   align-items: center;
   gap: 18px;
+
   color: #c5a45e;
   font-size: 10px;
   letter-spacing: 2.5px;
@@ -556,6 +630,7 @@
   display: flex;
   flex-direction: column;
   padding: 0 18px;
+
   border-right: 1px solid rgba(197, 164, 94, 0.35);
   transition: opacity 0.3s ease;
 }
@@ -573,6 +648,7 @@
   font-size: 30px;
   font-weight: 500;
   margin-bottom: 8px;
+
   transition:
     color 0.3s ease,
     text-shadow 0.3s ease;
@@ -589,12 +665,16 @@
   line-height: 1.6;
 }
 
-/* EDUCATION PANEL */
+/* =================================
+   EDUCATION PANEL
+================================= */
 
 .about-education {
   padding: 25px;
+
   border: 1px solid rgba(197, 164, 94, 0.55);
   border-radius: 13px;
+
   background:
     radial-gradient(
       ellipse at top,
@@ -602,7 +682,9 @@
       transparent 75%
     ),
     #10100e;
+
   box-shadow: 0 0 25px rgba(197, 164, 94, 0.05);
+
   transition:
     border-color 0.35s ease,
     box-shadow 0.35s ease,
@@ -651,6 +733,7 @@
 .education-icon {
   color: #d9a441;
   font-size: 45px;
+
   transition:
     transform 0.35s ease,
     text-shadow 0.35s ease;
@@ -712,7 +795,9 @@
   font-size: 12px;
 }
 
-/* RESPONSIVE */
+/* =================================
+   RESPONSIVE — TABLET
+================================= */
 
 @media (max-width: 1150px) {
   .about-main-grid {
@@ -733,6 +818,10 @@
   }
 }
 
+/* =================================
+   RESPONSIVE — MOBILE
+================================= */
+
 @media (max-width: 760px) {
   .about-section {
     padding: 90px 7%;
@@ -745,7 +834,9 @@
 
   .about-visual {
     grid-row: auto;
-    min-height: 390px;
+    height: 530px;
+    min-height: 530px;
+    max-height: none;
   }
 
   .about-details {
@@ -780,6 +871,10 @@
   }
 }
 
+/* =================================
+   RESPONSIVE — SMALL MOBILE
+================================= */
+
 @media (max-width: 420px) {
   .about-detail {
     gap: 12px;
@@ -807,15 +902,52 @@
   .education-cgpa {
     padding-left: 15px;
   }
+
+  .about-visual {
+    height: 500px;
+    min-height: 500px;
+  }
+
+  .cad-main-visual {
+    top: 95px;
+    height: 225px;
+  }
+
+  .cad-capabilities {
+    top: 350px;
+    left: 10px;
+    right: 10px;
+    gap: 5px;
+  }
+
+  .cad-capability {
+    min-height: 62px;
+    padding: 7px 4px;
+    gap: 4px;
+  }
+
+  .cad-capability strong {
+    font-size: 7px;
+  }
+
+  .cad-capability small {
+    font-size: 6px;
+  }
+
+  .cad-blueprint-footer {
+    bottom: 18px;
+    gap: 7px;
+    font-size: 7px;
+  }
 }
 
-/* REDUCED MOTION ACCESSIBILITY */
+/* =================================
+   REDUCED MOTION ACCESSIBILITY
+================================= */
 
 @media (prefers-reduced-motion: reduce) {
   .visual-grid,
-  .gear-ring-one,
-  .gear-ring-two,
-  .route-node {
+  .cad-orbit-one {
     animation: none !important;
   }
 
@@ -823,80 +955,17 @@
   .stat-item,
   .about-education,
   .about-visual,
-  .education-icon {
+  .education-icon,
+  .cad-capability {
     transition: none !important;
   }
 }
-.shipping-containers {
-  position: absolute;
-  bottom: 16px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 3px;
-}
-/* =====================================
-   ABOUT DIAGRAM — MOBILE ONLY FIX
-   Desktop layout remains unchanged
-===================================== */
 
-@media screen and (max-width: 768px) {
+/* =================================
+   EXISTING HERO BUTTON POSITION
+   Preserved from your previous CSS
+================================= */
 
-  .about-visual {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 24px;
-    height: auto;
-    min-height: 0;
-    overflow: visible;
-  }
-
-  /* Technical Foundation diagram */
-  .gear-illustration {
-    position: relative;
-    left: auto;
-    right: auto;
-    top: auto;
-    bottom: auto;
-    margin: 0 auto;
-    transform: none;
-    width: 100%;
-    max-width: 320px;
-  }
-
-  /* Logistics diagram */
-  .logistics-visual {
-    position: relative;
-    left: auto;
-    right: auto;
-    top: auto;
-    bottom: auto;
-    width: 100%;
-    margin: 24px auto 0;
-  }
-
-  .shipping-containers {
-    left: 50%;
-    transform: translateX(-50%);
-  }
-}
-
-@media screen and (max-width: 380px) {
-  .about-visual {
-    gap: 18px;
-  }
-
-  .gear-illustration {
-    max-width: 280px;
-  }
-
-  .logistics-visual {
-    margin-top: 18px;
-  }
-}
-/* FINAL EXPLORE BUTTON POSITION */
 .hero-outside-content .explore-btn {
   position: relative !important;
   top: 120px !important;
@@ -904,7 +973,6 @@
   margin: 0 auto !important;
 }
 
-/* Mobile adjustment */
 @media (max-width: 768px) {
   .hero-outside-content .explore-btn {
     top: 24px !important;
